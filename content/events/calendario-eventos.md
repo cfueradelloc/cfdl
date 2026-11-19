@@ -74,7 +74,7 @@ Sesión de octubre de la temporada 26/27, trasladada al 8 de octubre. Para inscr
 *«Representación y visibilidad butch en artes visuales.»* La artista visual vallisoletana traza, a través de obras de épocas, estilos y orígenes diversos, cartografías y genealogías de la identidad *butch* o marimacho. Vuelta del ciclo tras la primavera. Entrada libre — aportación consciente. → ciclo *La Magistral*.
 
 **27 nov · La Magistral — Ana Álvarez Guillén** *(viernes, 19:30)* — La Perecquiana
-*«Herbarios transcorpóreos y anhelo de metamorfosis en la ficción de Mercè Rodoreda.»* Doctora en literatura hispánica por la Universidad de Kentucky (2023) y profesora en varias universidades estadounidenses. Entrada libre hasta completar aforo. → ciclo *La Magistral*.
+*«Darrera de la carn dintre de la carn les flors sóc jo»: herbarios transcorpóreos y anhelo de metamorfosis en la ficción de Mercè Rodoreda.* Una aproximación a la narrativa breve de la autora catalana y a su tratamiento de lo fantástico, del mundo material y natural, que pone en valor la exploración lírica de la dualidad desde sus singulares voces narrativas. Ana Álvarez Guillén es doctora en literatura hispánica por la Universidad de Kentucky (2023), ha sido profesora en varias universidades estadounidenses y lo es actualmente en la Universidad de Valladolid. Entrada libre hasta completar aforo. → ciclo *La Magistral*.
 
 ---
 
