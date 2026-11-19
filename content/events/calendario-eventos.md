@@ -73,13 +73,16 @@ Sesión de octubre de la temporada 26/27, trasladada al 8 de octubre. Para inscr
 **14 oct · La Magistral — María Tinaut** *(miércoles, 19:30)* — La Perecquiana
 *«Representación y visibilidad butch en artes visuales.»* La artista visual vallisoletana traza, a través de obras de épocas, estilos y orígenes diversos, cartografías y genealogías de la identidad *butch* o marimacho. Vuelta del ciclo tras la primavera. Entrada libre — aportación consciente. → ciclo *La Magistral*.
 
+**27 nov · La Magistral — Ana Álvarez Guillén** *(viernes, 19:30)* — La Perecquiana
+*«Herbarios transcorpóreos y anhelo de metamorfosis en la ficción de Mercè Rodoreda.»* Doctora en literatura hispánica por la Universidad de Kentucky (2023) y profesora en varias universidades estadounidenses. Entrada libre hasta completar aforo. → ciclo *La Magistral*.
+
 ---
 
 ## Ciclos
 
 - **En voz alta: el autor ante sus textos** — Charlas en las que escritoras y escritores hablan de su obra y leen fragmentos. Moderado por Rosauro Varo Cobos. Con La Perecquiana (Valladolid); sesiones a las 19:30, entrada libre hasta completar aforo.
 - **14.4** — Club de lectura cuyo nombre alude a los 14,4 km que separan Europa de África. Explora la relación de Occidente con el continente africano a través de textos ensayísticos, narrativos, poéticos y visuales. Con La Perecquiana, el Observatorio de Estudios Africanos de la UVa y Umoya Valladolid; coordinan Rosauro Varo Cobos y Pablo Arconada Ledesma. Primera temporada (ene–jul 2026): 6 sesiones, inscripción previa de 36 €. Segunda temporada (26/27): diez autoras y autores afrodescendientes y migrantes, desde el 17 de septiembre.
-- **La Magistral** — Ciclo de conferencias que cruzan la literatura con otras expresiones y fuentes de conocimiento: filosofía, edición, estética, poesía, música, crónica. Primavera 2026 (Onecha, Álvarez, Navarro) y vuelta en otoño. Coorganizan La Perecquiana, el colectivo, Marta Álvarez y Flácida Dominga; entrada libre hasta completar aforo.
+- **La Magistral** — Ciclo de conferencias que cruzan la literatura con otras expresiones y fuentes de conocimiento: filosofía, edición, estética, poesía, música, crónica. Primavera 2026 (Onecha, Álvarez, Navarro) y vuelta en otoño (Tinaut, Álvarez Guillén). Coorganizan La Perecquiana, el colectivo, Marta Álvarez y Flácida Dominga; entrada libre hasta completar aforo.
 
 ---
 
