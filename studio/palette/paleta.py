@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """C.F.D.L. — una sola paleta.
 
-PROPUESTA. El sitio, Instagram y las camisetas siguen con lo suyo hasta que se
-decida; aquí no se cablea nada.
+EN USO. Es la fuente de los colores del colectivo: el sitio lleva la parte del
+logotipo (blanco, negro, ámbar, zafiro, crema), Instagram los trece tonos
+(`--css` emite sus tokens) y la marca los pide desde aquí.
 
 EL PROBLEMA. El colectivo arrastraba dos paletas que no se hablaban: la rosa
 —Candy Pink, Zafiro, Factory Yellow— publicada en cfdl.site, y la citrina

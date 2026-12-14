@@ -23,11 +23,11 @@ To preview it locally: `python3 -m http.server -d docs` and open <http://localho
 |---|---|
 | `docs/` | The website — the only folder that gets published. |
 | `content/` | The site's source of truth: the events calendar and a map of sources in Drive. |
-| `studio/` | Generators of artwork rather than pages: `tshirts/`, `instagram/`, `brand/` (a logo proposal), `palette/` (the single colour palette). Each has its own README. |
+| `studio/` | Generators of artwork rather than pages: `tshirts/`, `instagram/`, `brand/` (the logo system), `palette/` (the single colour palette), `gallery/` (photo treatment and curation), `social/` (the link-preview image). Each has its own README. |
 | `skills/` | Claude Code skills, below. |
 | `scripts/` | `link-drive.sh` — see below. |
 
-**Renders, photos and sketches are not in git.** They live in the collective's Google Drive
+**Renders, photo masters and sketches are not in git.** They live in the collective's Google Drive
 (`CFDL/Contenido/GitHub`) and appear in the repo as symlinks. After cloning, run
 `scripts/link-drive.sh` to recreate them (it needs Google Drive for desktop and access to that folder).
 

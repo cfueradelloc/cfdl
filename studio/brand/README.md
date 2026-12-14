@@ -3,8 +3,10 @@
 Fuente única del logotipo. Lo que lo use lo pide aquí, para que no haya dos
 versiones separándose con el tiempo.
 
-> **Propuesta, no identidad vigente.** El sitio, las camisetas y el módulo de
-> Instagram siguen usando el logotipo anterior. Aquí no hay nada conectado.
+> **Es la identidad del sitio.** `cfdl.site` lleva el favicon y las firmas
+> «línea» y «nombre» que salen de aquí (trazadas en `docs/assets/logo/`). Las
+> camisetas no llevan logotipo, y el módulo de Instagram todavía redibuja el
+> anterior.
 
 ## La idea
 
@@ -103,17 +105,22 @@ Pares que funcionan:
 
 ```
 marca.py           el generador — la única fuente
+lockup.py          símbolo y siglas, construidos juntos
+espiral.py         la geometría de la espiral
+metricas.py        métricas de FuturaStd, leídas del OTF
+hoja.py            escribe index.html
+exportar_png.sh    rehace png/
 svg/               27 combinaciones exportadas
-png/               los tamaños que hacen falta de verdad
-  perfil-instagram.png  1080 · foto de perfil, a prueba de círculo
-  favicon-180.png       180  · icono de aplicación
-  favicon-32.png        32   · favicon, densidad pequeno
-  linea-negro.png       664×200 · la firma corta
-  nombre-negro.png      663×200 · el nombre desplegado
-  hoja.png              555×900 · la hoja
 index.html         la hoja de casos
-bocetos/           las rondas descartadas, como registro
+png/               los PNG exportados: favicon, perfil, línea, nombre, monograma, hoja
+bocetos/           el camino: rondas descartadas, barrido de ajustes, explorador,
+                   análisis y construcción de la firma
 ```
+
+`png/` y `bocetos/` no están en git: viven en Drive
+(`CFDL/Contenido/GitHub/studio/brand/`) y aquí son enlaces — los crea
+`scripts/link-drive.sh`. Los guiones de `bocetos/` importan de esta carpeta:
+se lanzan con `PYTHONPATH=.. python3 <guion>.py` desde `bocetos/`.
 
 `python3 marca.py` regenera SVG y hoja. `bash exportar_png.sh` rehace los PNG.
 

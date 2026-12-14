@@ -16,7 +16,7 @@ Four folders, one job each. Only `docs/` is published.
 |---|---|
 | `docs/` | **The website.** Pages (`index`, `manifiesto`, `eventos`, `proyectos`, `galeria`) at the root; `assets/` (css, js, fonts, logo, images, the manifesto PDF); `gallery/` (event photos + `sm/` thumbnails); `output/` (p5.js pieces, one self-contained HTML each). All links relative. |
 | `content/` | **Source of truth for the site** (not served): `events/calendario-eventos.md` and `SOURCES.md` (each site section → its raw material in Drive). Edit here first, then reflect into `docs/`. |
-| `studio/` | **Generators of artwork, not pages.** Each has a `README.md`; scripts at its root, inputs in `assets/`, generated files in `src/` and `out/`. `tshirts/` (shirt mockups: `build_designs.py` → `src/` → `render.sh` → `out/`), `instagram/` (1080×1350 posts + captions, see the `instagram-post` skill), `brand/` (logo system: `favicon-180.png`, «línea» and «nombre» lockups — used on the site, outlined in `docs/assets/logo/`), `palette/` (the single palette; `paleta.py` generates the tokens others import), `gallery/` (photo masters + `tratar.py`, the gallery's treatment and curation rules). |
+| `studio/` | **Generators of artwork, not pages.** Each has a `README.md`; scripts at its root, inputs in `assets/`, generated files in `src/` and `out/`. `tshirts/` (shirt mockups: `build_designs.py` → `src/` → `render.sh` → `out/`), `instagram/` (1080×1350 posts + captions, see the `instagram-post` skill), `brand/` (logo system: `favicon-180.png`, «línea» and «nombre» lockups — used on the site, outlined in `docs/assets/logo/`), `palette/` (the single palette; `paleta.py` generates the tokens others import), `gallery/` (photo masters + `tratar.py`, the gallery's treatment and curation rules), `social/` (the 1200×630 link-preview image, `og:image`). |
 | `skills/` | Claude Code skills: `brand-content`, `algorithmic-art`, `instagram-post`, `instagram-archive`. |
 
 `scripts/link-drive.sh` links the Drive-hosted folders (see below). `README.md` is the public overview.
@@ -24,7 +24,7 @@ Four folders, one job each. Only `docs/` is published.
 ## Deployment & git
 
 - GitHub Pages, deploy from branch `main`, source **`/docs`** (repo `cfueradelloc/cfdl`).
-  `docs/.nojekyll` disables Jekyll. A custom-domain `CNAME` would also go in `docs/` (none today).
+  `docs/.nojekyll` disables Jekyll. The custom domain is set by `docs/CNAME` (`cfdl.site`).
 - **Commit and push directly to `main`** — solo project, authorized by the user. Pushing publishes the site.
 - After moving or renaming anything, grep for the old path across the repo and fix every reference.
 
@@ -54,7 +54,9 @@ produces or needs but does not version lives here, at the same relative path; in
 path is a **symlink into Drive**, listed in `.gitignore`. Generators write through the link and Drive
 syncs on its own. Currently: `studio/tshirts/out`, `studio/tshirts/assets/photos`,
 `studio/tshirts/assets/Manifesto_Fuera_De_Lugar.pdf`, `studio/instagram/out`,
-`studio/instagram/assets/{retratos,portadas}`, `studio/brand/{bocetos,png}`.
+`studio/instagram/assets/{retratos,portadas}`, `studio/brand/{bocetos,png}`,
+`studio/gallery/originales`. Generated HTML (`studio/tshirts/src`, `studio/instagram/src`) is
+gitignored and not kept anywhere: the build scripts rewrite it.
 
 - Fresh clone or new machine: run **`scripts/link-drive.sh`**.
 - Moving something new to Drive: add it to `PATHS` in the script and to `.gitignore`,

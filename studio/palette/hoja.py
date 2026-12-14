@@ -365,13 +365,7 @@ def s_retirado():
     for h, n, razon in RETIRADOS:
         p.append(f'<tr><td><i style="background:{h}"></i><code>{h}</code></td>'
                  f'<td class="rn">{n}</td><td class="det">{razon}</td></tr>')
-    p.append('</table><p class="nota">Y una corrección que hay que hacer el día '
-             'que esto se adopte: <code>skills/brand-content/references/'
-             'colorplan.md</code> afirma que la paleta ámbar «no está en uso». '
-             'Es falso —hay unas tres mil apariciones de <code>#ffb923</code> y '
-             '<code>#171513</code> entre la marca, Instagram y las camisetas— y '
-             'es la frase más peligrosa del repositorio para esta '
-             'decisión.</p></section>')
+    p.append('</table></section>')
     return "".join(p)
 
 
@@ -558,8 +552,7 @@ PLANTILLA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
   <div class="et">Colectivo Fuera de Lugar · Col·lectiu Fora de Lloc</div>
   <h1>La paleta</h1>
   <p class="baj">Una sola, en lugar de dos. Seis grises que hacen el trabajo
-  callado, tres colores que hablan, dos para poner encima de lo oscuro.
-  Propuesta — el sitio, Instagram y las camisetas siguen con lo suyo.</p>
+  callado, tres colores que hablan, dos para poner encima de lo oscuro.</p>
 </header>
 
 {cuerpo}

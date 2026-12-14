@@ -1,6 +1,6 @@
 # Camisetas — C.F.D.L. (v3)
 
-**102 propuestas de camiseta**, cada una como PNG individual 2400×1600 (mockup sobre una camiseta
+**412 propuestas de camiseta**, cada una como PNG individual 2400×1600 (mockup sobre una camiseta
 blanca real). **Impresión compacta y centrada en el cuello** (~⅓ del pecho, márgenes amplios,
 nunca pegada a las costuras; centro de impresión = 50.5%, el cuello medido de la foto),
 tipografía de marca real, texto **literal del manifiesto**, `@cfueradelloc · cfdl.site` en todas,
@@ -44,7 +44,7 @@ Chrome headless en paralelo, perfiles aislados) que escribe en `out/`. `prep_pho
 ## Estructura
 - `build_designs.py`, `render.sh`, `prep_photos.py` — los generadores.
 - `assets/` — entradas: fuentes, fotos del manifiesto, la camiseta base, el PDF del manifiesto.
-- `src/` — HTML generado, uno por diseño (no editar a mano).
+- `src/` — HTML generado, uno por diseño (no editar a mano; no está en git, sólo `_shared.css`).
 - `out/` — los PNG renderizados y el vídeo; `out/transparent/` las estampas sin camiseta; `out/pdf/` los archivos de imprenta.
 
 `out/`, `assets/photos/` y el PDF del manifiesto no están en git: viven en Drive

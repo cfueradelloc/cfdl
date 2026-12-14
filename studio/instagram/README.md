@@ -176,13 +176,14 @@ Dos cosas distintas:
   que es adaptativo por imagen; `contrast()` es un multiplicador fijo y no puede serlo. Una
   foto plana sale plana: ajústala a ojo con `foto.contraste` y `foto.brillo` contra la hoja
   de contactos. A cambio, cero dependencias.
-- **Las fotos de `docs/gallery/` son 1600×900.** Por eso `foto.forma` es `banda` por defecto
-  (1080×608, ratio nativo, sin recorte): un recorte vertical tira medio encuadre y suele
-  cortar cabezas.
+- **Las fotos de `docs/gallery/` son casi todas apaisadas** (1600 px de ancho; hay unas
+  pocas verticales). Por eso `foto.forma` es `banda` por defecto (1080×608, sin recorte
+  en las 16:9): un recorte vertical tira medio encuadre y suele cortar cabezas.
 - **El QR no se genera.** En Instagram apenas sirve —no se escanea la pantalla que tienes en
   la mano— y codificarlo sin dependencias son ~200 líneas.
-- **Los retratos de autor y las portadas están en Drive**, que ahora mismo no sirve los bytes
-  en local. Cópialos a mano a `assets/`.
+- **Los retratos de autor y las portadas están en Drive** (`Eventos/<ciclo>/<autor>/`).
+  Se copian a `assets/retratos/` y `assets/portadas/`, que son enlaces a
+  `CFDL/Contenido/GitHub` — tampoco entran en git.
 - **El perfil real no se ha podido leer** (exige inicio de sesión). Las plantillas se
   dedujeron de los carteles del Drive, del CSS del sitio y de las reglas de voz de
   `CLAUDE.md`. Deja capturas en `ref/` para afinarlas.

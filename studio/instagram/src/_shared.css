@@ -180,7 +180,7 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .mt12{margin-top:calc(var(--u)*12)}
 
 /* ── Foto ─────────────────────────────────────────────────────────────────
-   Todas las fotos de docs/gallery/ son 1600×900 (16:9 apaisado). Un recorte
+   Casi todas las fotos de docs/gallery/ son apaisadas (muchas 16:9). Un recorte
    vertical a sangre tiraría ~55% del encuadre y suele cortar cabezas, así que
    «banda» (1080×608, ratio nativo, sin recorte) es el valor por defecto. */
 .foto { position:relative; overflow:hidden; isolation:isolate; }

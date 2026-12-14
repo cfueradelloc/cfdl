@@ -8,7 +8,7 @@ Las fotos de `docs/gallery/` (1600 px, para el visor) y `docs/gallery/sm/`
 Drive · CFDL/Seleccion/        (selección + balance de blancos, ver SELECCION.md)
         │  copiar con el nombre web (p. ej. 14-4-sani-1.jpg)
         ▼
-studio/gallery/originales/     másteres, sin tocar
+studio/gallery/originales/     másteres, sin tocar (enlace a Drive, fuera de git)
         │  python3 studio/gallery/tratar.py [nombre …]
         ▼
 docs/gallery/<nombre>.jpg      1600 px
@@ -18,6 +18,9 @@ docs/gallery/sm/<nombre>.webp  900 px
 
 Luego, una línea en el array `IMAGES` **y** otra en el `<noscript>` de
 `docs/galeria.html` (con `w` y `h` reales de la foto de 1600 px).
+
+`originales/` vive en Drive (`CFDL/Contenido/GitHub/studio/gallery/originales`)
+y aquí es un enlace — lo crea `scripts/link-drive.sh`.
 
 ## Reglas de curaduría (obligatorias)
 

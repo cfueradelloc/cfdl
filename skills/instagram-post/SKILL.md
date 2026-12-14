@@ -39,9 +39,10 @@ when the piece belongs to a cycle, `zafiro` otherwise. The old `theme` key and t
 
 **Photo.** `docs/gallery/*.jpg` is already published and safe — reference it as
 `docs/gallery/<file>.jpg` (paths are resolved from the repo root). Author portraits are in
-Google Drive, which currently does not serve bytes locally: copy them by hand into
-`studio/instagram/assets/retratos/` and check the collective may publish them. A
-type-only slide always beats a bad crop. Those gallery photos are 16:9, so leave
+Google Drive (`Eventos/<ciclo>/<autor>/`): copy them into
+`studio/instagram/assets/retratos/` (a link into Drive, never in git) and check the
+collective may publish them. A
+type-only slide always beats a bad crop. Most gallery photos are landscape, so leave
 `foto.forma` on its `banda` default rather than cropping a portrait out of a landscape.
 The collective's photo rules apply here too (see "Photo curation" in `CLAUDE.md` and
 `studio/gallery/README.md`): **never crop through a head**, no near-duplicate shots in one

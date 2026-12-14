@@ -1,7 +1,9 @@
 # `studio/palette/` — una sola paleta
 
-**Propuesta.** El sitio, Instagram, las camisetas y la marca siguen con lo suyo:
-aquí no se cablea nada. Lo que hay que mirar está en
+La fuente única de los colores del colectivo. El sitio lleva la parte del
+logotipo —blanco, negro, ámbar, zafiro y crema—, Instagram los trece tonos
+(`python3 paleta.py --css` emite sus tokens) y la marca los pide desde aquí.
+Las camisetas siguen con sus paletas anteriores. Lo que hay que mirar está en
 [`index.html`](index.html) — y esa página está pintada con la propia paleta, que
 es la única prueba que vale.
 
@@ -121,38 +123,3 @@ que la paleta no se degrade en silencio — la misma disciplina de
 `#c07d00` Azafrán · `#857c75` Smoke · `#c8b8d8` lavender-pink ·
 `#e9ad51` el citrino de camisetas. Cada uno con su razón numérica en
 [`index.html`](index.html).
-
-## El coste de cablear, medido
-
-No se ha cableado nada, pero conviene tener el número antes de decidirlo:
-
-| cambiar… | toca |
-|---|---|
-| un token del sitio | **11 sitios de definición** + 5 `<meta name="theme-color">` + el favicon (SVG, PNG y PDF) + dos `:hover` sueltos `#e8b8c8` |
-| `#332f8a` | además: THEMES de Instagram, 3 de las 5 paletas de camisetas → **406 archivos regenerados**, seis `.py` de marca, 28 SVG |
-| `#ffb923` o `#171513` | Instagram + marca + camisetas, y **cero archivos bajo `docs/`** |
-
-Los seis tokens del sitio están repetidos literalmente en once sitios: `base.css`,
-siete `docs/output/*.html`, el `_shared.css` de Instagram, la plantilla de
-`algorithmic-art` y la prosa de dos skills. Y hay **159 arrays RGB en JavaScript**
-(`[51,47,138]`, `[248,204,206]`…) en las piezas generativas que ninguna búsqueda
-de hexadecimales encuentra.
-
-El orden sensato para cablear sería **Instagram primero** — es donde más duele
-tener dos temas y no se ha publicado nada todavía.
-
-### Una corrección pendiente en la documentación
-
-`skills/brand-content/references/colorplan.md:83` afirma que la paleta ámbar «no
-está en uso». Es falso: hay unas **tres mil apariciones** de `#ffb923` y
-`#171513` entre la marca, Instagram y las camisetas. Es la frase más peligrosa
-del repositorio para esta decisión.
-
-### Dos fallos anteriores, localizados y sin tocar
-
-Aparecieron al inventariar el repositorio; no los provoca este trabajo.
-
-- `docs/output/garganta.html:346` tiene un literal roto — `'#14081 9'`, con un
-  espacio dentro del hexadecimal.
-- `--rule` se declara **sólo** en el bloque oscuro de `base.css` y tiene nueve
-  consumidores; en modo claro no hay valor de reserva.
