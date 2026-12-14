@@ -34,24 +34,13 @@
     {
       "plantilla": "portada",
       "foto": {
-        "src": "docs/gallery/magistral-tinaut-2.jpg",
+        "src": "docs/gallery/magistral-tinaut-6.jpg",
         "ajuste": "entera"
       },
-      "antetitulo": "La charla",
+      "antetitulo": "A la escucha",
       "tipo": "Conferencia",
       "lugar": "perecquiana",
-      "alt": "La artista habla sentada entre estanterías, junto al proyector y una pila de libros."
-    },
-    {
-      "plantilla": "portada",
-      "foto": {
-        "src": "docs/gallery/magistral-tinaut-3.jpg",
-        "ajuste": "entera"
-      },
-      "antetitulo": "La sala",
-      "tipo": "Conferencia",
-      "lugar": "perecquiana",
-      "alt": "El público escucha sentado en la librería, entre estanterías y un espejo dorado."
+      "alt": "María Tinaut y otra asistente, sentadas ante las estanterías de la librería, escuchan y sonríen."
     }
   ],
   "caption": {

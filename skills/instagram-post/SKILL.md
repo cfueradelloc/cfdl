@@ -45,7 +45,7 @@ the photo full-bleed under a black veil: use it as-is for portrait photos, and a
 `"ajuste": "entera"` for landscape photos with people, so the whole frame shows. Most gallery photos are landscape, so leave
 `foto.forma` on its `banda` default rather than cropping a portrait out of a landscape.
 The collective's photo rules apply here too (see "Photo curation" in `CLAUDE.md` and
-`studio/gallery/README.md`): **never crop through a head**, no near-duplicate shots in one
+`studio/gallery/README.md`): **look at every photo before using it** (open the file, and open the render afterwards) and reject any where a person is cut by the edge of the frame — in the photo's own framing or in the slide; **never crop through a head**, no near-duplicate shots in one
 carousel, and use the treated copies in `docs/gallery/` — never re-treat them.
 
 **Logos.** The collective's spiral mark is drawn in every footer automatically

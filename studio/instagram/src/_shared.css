@@ -334,9 +334,11 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 /* La foto entera: a lo ancho, en su proporción, arriba; el texto va debajo,
    sobre el negro. Para las apaisadas con gente — a sangre perderían los lados
    y con ellos alguna cabeza. */
-.foto.f-sangre.entera { display:flex; align-items:center;
+.foto.f-sangre.entera { display:flex; align-items:center; justify-content:center;
                         padding-bottom:var(--entera-pie, 300px); }
-.foto.f-sangre.entera img { height:auto; }
+/* Cabe entera sea apaisada o vertical: nunca se recorta. */
+.foto.f-sangre.entera img { width:auto; height:auto; max-width:100%; max-height:100%;
+                            object-fit:contain; }
 .stage.con-entera .velo { display:none; }
 .stage.con-entera { --c-marca:var(--ambar); }
 
