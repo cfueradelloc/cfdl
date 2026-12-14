@@ -4,10 +4,11 @@
     {
       "plantilla": "cita",
       "cita": {
-        "texto": "Buscamos la extenuación: de la palabra, de los recursos, de la energía corporal",
-        "fuente": "Manifiesto — 2023"
+        "texto": "Buscamos la extenuación: de la palabra, de los recursos, de la energía corporal"
       },
-      "alt": "Fragmento del manifiesto en crema sobre zafiro: «Buscamos la extenuación: de la palabra, de los recursos, de la energía corporal»."
+      "alt": "Fragmento del manifiesto en crema sobre zafiro: «Buscamos la extenuación: de la palabra, de los recursos, de la energía corporal».",
+      "antetitulo": "Manifiesto",
+      "cabecera": "2023"
     }
   ],
   "caption": {

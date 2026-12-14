@@ -5,10 +5,11 @@
     {
       "plantilla": "cita",
       "cita": {
-        "texto": "La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar",
-        "fuente": "Manifiesto — 2023"
+        "texto": "La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar"
       },
-      "alt": "Fragmento del manifiesto en negro sobre blanco: «La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar»."
+      "alt": "Fragmento del manifiesto en negro sobre blanco: «La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar».",
+      "antetitulo": "Manifiesto",
+      "cabecera": "2023"
     }
   ],
   "caption": {

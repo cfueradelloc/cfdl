@@ -119,9 +119,15 @@ Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
   publicación o por lámina. Sin papel, sin grises, sin pasteles.
 - **Una tinta** — crema sobre lo oscuro, con lo secundario al 66 %; sobre blanco, negro y
   zafiro. El ámbar es sólo la marca y un acento mínimo, y nunca va sobre zafiro.
-- **Fotos en color natural.** A sangre llevan un velo negro para que el texto se lea.
-  Con `"ajuste": "entera"` la foto va a lo ancho en su proporción, sin recorte: es lo que
-  toca con las apaisadas con gente, que a sangre perderían los lados y alguna cabeza.
+- **La hoja.** Cada lámina se compone igual: arriba, una cabecera con filete —etiqueta
+  a la izquierda (el ciclo o el `antetitulo`), dato a la derecha (la fecha en `portada`,
+  o lo que diga `"cabecera"`)—; en medio, el contenido; abajo, la marca y la paginación.
+  Todo el texto comparte el mismo margen izquierdo.
+- **Fotos enmarcadas, enteras, en color natural.** Nunca se escribe encima de una foto ni
+  se recorta: va dentro de los márgenes, en su proporción. Si es vertical, el
+  `subtitular` y la `bio` van a su lado; si es apaisada, debajo del titular.
+- **Titulares a medida.** El cuerpo sale de la línea más larga: un nombre corto llega a
+  150 px, un título largo baja hasta caber.
 - **Tipografía** — Minion redonda en titulares (sin cursiva: sólo hay Regular y la
   cursiva sería falsa), Futura en versales para las etiquetas.
 - `tono` sigue aceptándose en los briefs antiguos, pero ya no pinta nada.

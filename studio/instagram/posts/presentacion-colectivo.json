@@ -5,22 +5,23 @@
     {
       "plantilla": "portada",
       "foto": {
-        "src": "docs/assets/images/portada.jpg",
-        "encuadre": "62% 50%"
+        "src": "docs/assets/images/portada.jpg"
       },
       "marca_grande": "linea",
       "marca_cfdl": false,
-      "antetitulo": "Colectivo Fuera de Lugar · Col·lectiu Fora de Lloc",
-      "alt": "Una mano sostiene el manifiesto impreso en papel ámbar, plegado en acordeón; encima, la marca del colectivo: la espiral y las siglas C.F.D.L."
+      "antetitulo": "Colectivo Fuera de Lugar",
+      "alt": "Una mano sostiene el manifiesto impreso en papel ámbar, plegado en acordeón; encima, la marca del colectivo: la espiral y las siglas C.F.D.L.",
+      "cabecera": "Col·lectiu Fora de Lloc"
     },
     {
       "plantilla": "cita",
       "suelo": "zafiro",
       "cita": {
-        "texto": "Reivindicamos el exilio y el destierro, la creación como una solicitud de asilo",
-        "fuente": "Manifiesto — 2023"
+        "texto": "Reivindicamos el exilio y el destierro, la creación como una solicitud de asilo"
       },
-      "alt": "Fragmento del manifiesto en crema sobre zafiro: «Reivindicamos el exilio y el destierro, la creación como una solicitud de asilo»."
+      "alt": "Fragmento del manifiesto en crema sobre zafiro: «Reivindicamos el exilio y el destierro, la creación como una solicitud de asilo».",
+      "antetitulo": "Manifiesto",
+      "cabecera": "2023"
     },
     {
       "plantilla": "datos",
@@ -47,7 +48,8 @@
       "plantilla": "recordatorio",
       "titular": "cfdl.site",
       "subtitular": "Manifiesto, eventos y galería",
-      "alt": "La dirección del sitio, cfdl.site, en negro sobre blanco."
+      "alt": "La dirección del sitio, cfdl.site, en negro sobre blanco.",
+      "antetitulo": "C.F.D.L."
     }
   ],
   "caption": {

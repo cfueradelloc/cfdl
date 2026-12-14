@@ -34,8 +34,8 @@
      Instagram recorta el 4:5 a 3:4 (1350 × 0.75 = 1012px), o sea ~34px por
      lado. Con 84px el recorte nunca toca el texto. */
   --m-x: 84px;
-  --m-top: 96px;
-  --m-bot: 96px;
+  --m-top: 84px;
+  --m-bot: 84px;
 
   --col: 132px;      /* 6 × 132 + 5 × 24 = 912 = 1080 − 2×84 */
   --gutter: 24px;
@@ -48,7 +48,7 @@
   --fs-sub:      42px;  --lh-sub:     1.15;
   /* La fecha es la carga útil de un cartel de evento, no una etiqueta más.
      Va en serif de display, no en sans versaleada como el resto de la cresta. */
-  --fs-fecha:    66px;  --lh-fecha:   1.05;
+  --fs-fecha:    72px;  --lh-fecha:   1.05;
   --fs-hora:     28px;  --track-hora: 0.16em;
 
   /* La fecha va alineada con el resto del texto, al mismo margen. Hubo un
@@ -170,10 +170,12 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
   text-transform:uppercase; color:var(--c-muted);
 }
 
-.hero { font-size:var(--fs-hero); line-height:var(--lh-hero); }
+.hero { font-size:min(var(--fs-auto, var(--fs-hero)), var(--hero-max, 150px));
+        line-height:1; letter-spacing:-0.01em; }
 .sub  { font-size:var(--fs-sub);  line-height:var(--lh-sub); 
         color:var(--c-muted); }
-.display { font-size:var(--fs-display); line-height:var(--lh-display); }
+.display { font-size:min(var(--fs-auto, var(--fs-display)), var(--hero-max, 150px));
+           line-height:1; letter-spacing:-0.01em; }
 
 .fecha { font-family:var(--serif);
          font-size:var(--fs-fecha); line-height:var(--lh-fecha);
@@ -238,7 +240,7 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 
 /* ── Cita ─────────────────────────────────────────────────────────────────── */
 .cita-txt { font-size:var(--fs-display); line-height:var(--lh-display);
-            text-indent:-0.42em; }
+            text-wrap:balance; }
 .cita-src { font-size:var(--fs-label); letter-spacing:var(--track-label);
             text-transform:uppercase; color:var(--c-muted); }
 
@@ -460,9 +462,43 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
   background:rgba(255,0,160,.10); pointer-events:none;
 }
 
-/* Con foto en su fila (banda, caja…) el texto comparte el alto con ella: la
-   escala baja un punto y la banda se acorta, o las zonas se pisan. */
-.stage:has(.zona-foto > .foto) {
-  --fs-hero:80px; --fs-fecha:54px; --foto-h:540px;
-  row-gap:calc(var(--u)*3);
+/* ══════════════════════════════════════════════════════════════════════════
+   LA HOJA — cabecera con filete, foto enmarcada, titular grande
+   Nada se escribe encima de una foto: la etiqueta y el dato van arriba, en una
+   fila con su filete; la foto va entera, en su proporción, dentro de los
+   márgenes; el nombre, debajo y grande.
+   ═════════════════════════════════════════════════════════════════════════ */
+.cabecera {
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:var(--gutter); padding-bottom:20px; border-bottom:1px solid var(--c-rule);
+  font-family:var(--sans); font-size:var(--fs-label);
+  letter-spacing:var(--track-label); text-transform:uppercase; line-height:1.2;
 }
+.cabecera .der { color:var(--c-muted); text-align:right; }
+
+.marco { display:flex; gap:calc(var(--gutter)*1.5); align-items:flex-start; }
+.marco img { display:block; width:auto; height:auto; flex:none;
+             max-width:100%; max-height:var(--marco-h, 780px);
+             filter:brightness(var(--foto-brillo)); }
+/* Apaisada: algo más baja, para que quepan el nombre y sus líneas debajo. */
+.marco.mh img { max-height:min(var(--marco-h, 780px), 610px); }
+.marco .lado { flex:1; min-width:0; }
+.marco .lado > * { margin-top:0; max-width:none; }
+.marco .lado .sub { font-size:30px; line-height:1.3; }
+.marco .lado .bio { font-size:26px; line-height:1.4; margin-top:calc(var(--u)*4); }
+
+.stage.p-portada .zona-med { align-self:start; }
+.stage.p-portada .zona-inf .hero:first-child,
+.stage.p-portada .zona-inf .marca-grande:first-child { margin-top:0; }
+.stage.p-portada .meta { margin-top:calc(var(--u)*3); }
+.stage.p-portada .pie { margin-top:calc(var(--u)*6); }
+
+/* Con foto en su fila el texto comparte el alto con ella. */
+.stage:has(.zona-foto > .marco) { --hero-max:92px; --fs-fecha:56px; --marco-h:500px;
+                                  row-gap:calc(var(--u)*3); }
+:root.f-cuadrado { --hero-max:110px; --marco-h:520px; }
+:root.f-cuadrado .stage:has(.zona-foto > .marco) { --hero-max:72px; --marco-h:330px; }
+:root.f-historia { --hero-max:170px; --marco-h:1000px; }
+/* Portada con foto apaisada: la foto ya ocupa media hoja, el titular baja. */
+.stage.p-portada:has(.marco.mh) { --hero-max:108px; }
+.stage.p-portada:has(.marco.mh):has(.hero br) .marco.mh img { max-height:540px; }

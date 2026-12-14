@@ -40,10 +40,10 @@ no italics. In a carousel, vary the ground between slides instead of adding colo
 Google Drive (`Eventos/<ciclo>/<autor>/`): copy them into
 `studio/instagram/assets/retratos/` (a link into Drive, never in git) and check the
 collective may publish them. A
-type-only slide always beats a bad crop. Photos stay in natural colour. A `portada` puts
-the photo full-bleed under a black veil: use it as-is for portrait photos, and add
-`"ajuste": "entera"` for landscape photos with people, so the whole frame shows. Most gallery photos are landscape, so leave
-`foto.forma` on its `banda` default rather than cropping a portrait out of a landscape.
+type-only slide always beats a bad crop. Photos are always framed whole, in natural
+colour, inside the margins — never full-bleed, never with text on top, never cropped.
+A `portada` is the cover: ruled header (cycle left, date right), the photo, then the name
+very large; with a portrait photo the `subtitular`/`bio` sit beside it.
 The collective's photo rules apply here too (see "Photo curation" in `CLAUDE.md` and
 `studio/gallery/README.md`): **look at every photo before using it** (open the file, and open the render afterwards) and reject any where a person is cut by the edge of the frame — in the photo's own framing or in the slide; **never crop through a head**, no near-duplicate shots in one
 carousel, and use the treated copies in `docs/gallery/` — never re-treat them.

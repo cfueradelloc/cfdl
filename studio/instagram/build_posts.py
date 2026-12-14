@@ -137,6 +137,28 @@ def ruta_abs(p):
     return os.path.join(HERE, p.lstrip("./"))
 
 
+def medidas(p):
+    """(ancho, alto) de un JPEG o PNG, leyendo sólo la cabecera. Hace falta
+    para saber si una foto es vertical o apaisada y componer el marco sin
+    recortarla nunca."""
+    a = ruta_abs(p)
+    if not a or not os.path.exists(a): return None
+    with open(a, "rb") as fh:
+        d = fh.read(26)
+        if d[:8] == b"\x89PNG\r\n\x1a\n":
+            return int.from_bytes(d[16:20], "big"), int.from_bytes(d[20:24], "big")
+        if d[:2] != b"\xff\xd8": return None
+        fh.seek(2)
+        while True:
+            m = fh.read(4)
+            if len(m) < 4 or m[0] != 0xFF: return None
+            n = int.from_bytes(m[2:4], "big")
+            if 0xC0 <= m[1] <= 0xCF and m[1] not in (0xC4, 0xC8, 0xCC):
+                c = fh.read(5)
+                return int.from_bytes(c[3:5], "big"), int.from_bytes(c[1:3], "big")
+            fh.seek(n - 2, 1)
+
+
 def load_defaults():
     with open(os.path.join(HERE, "defaults.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -191,6 +213,43 @@ def b_marca_lugar(s):
     v = s.get("marca_lugar")
     return f'<div class="marca-lugar">{esc(v)}</div>' if v else ""
 
+def b_cabecera(s, ciclos):
+    """La fila de arriba: etiqueta a la izquierda, dato a la derecha, y un
+    filete debajo. Es lo que ordena la lámina — y lo que evita escribir encima
+    de las fotos."""
+    c = resolver(s["ciclo"], ciclos) if s.get("ciclo") else {}
+    izq = c.get("nombre") or s.get("antetitulo") or s.get("marca_lugar") or ""
+    f = s.get("fecha") or {}
+    der = s.get("cabecera")
+    if der is None:
+        if s["plantilla"] == "portada" and f.get("texto"):
+            der = f["texto"] + (f" de {f['anio']}" if f.get("anio") else "")
+        elif c and s.get("antetitulo"): der = s["antetitulo"]
+        elif c: der = c.get("lema", "")
+    if not (izq or der): return ""
+    return (f'<div class="cabecera"><span>{esc(izq)}</span>'
+            f'<span class="der">{esc(der or "")}</span></div>')
+
+
+def _cuerpo(lineas, tope=150, suelo=64):
+    """Cuerpo del titular según su línea más larga: un nombre corto va enorme,
+    un título largo baja hasta caber en la caja de 912 px. Minion ronda los
+    0,47 em por carácter."""
+    m = max((len(l) for l in lineas), default=1)
+    return max(suelo, min(tope, int(912 / (0.47 * max(m, 6)))))
+
+
+def _marco(f, lado=""):
+    """La foto enmarcada: entera, en su proporción, sin recorte. Si es
+    vertical, el texto de acompañamiento va a su lado."""
+    wh = medidas(f["src"])
+    v = bool(wh and wh[0] < wh[1])
+    st = f'style="--foto-brillo:{f["brillo"]}"' if f.get("brillo") else ""
+    lado = f'<div class="lado">{lado}</div>' if (lado and v) else ""
+    return (f'<div class="marco {"mv" if v else "mh"}" {st}>'
+            f'<img src="{esc(ruta(f["src"]))}" alt="">{lado}</div>'), v
+
+
 def b_strapline(s, ciclos):
     c = s.get("ciclo")
     if not c: return ""
@@ -200,14 +259,16 @@ def b_strapline(s, ciclos):
     return f'<div class="strapline mt2">{esc(t)}</div>'
 
 def b_antetitulo(s):
-    v = s.get("antetitulo")
-    return f'<div class="kicker">{esc(v)}</div>' if v else ""
+    return ""    # el antetítulo vive en la cabecera (b_cabecera)
 
 def b_titular(s, cls="hero"):
     v = s.get("titular")
     if not v: return ""
     ls = v if isinstance(v, list) else [v]
-    return f'<div class="{cls} mt4">' + "<br>".join(esc(l) for l in ls) + "</div>"
+    # una cadena suelta puede partirse sola: se mide como si fueran dos líneas
+    med = ls if isinstance(v, list) else ([v] if len(v) <= 16 else [v[:len(v)//2 + 3]])
+    return (f'<div class="{cls} mt4" style="--fs-auto:{_cuerpo(med)}px">'
+            + "<br>".join(esc(l) for l in ls) + "</div>")
 
 def b_subtitular(s):
     v = s.get("subtitular")
@@ -393,13 +454,15 @@ def receta(s, d, n, total):
     # Portada: la foto ocupa el lienzo entero y el texto se apoya encima, sobre
     # un velo. Es la lámina 1 natural de un carrusel.
     elif p == "portada":
-        sup = b_marca_lugar(s) + b_strapline(s, ciclos)
         med = ""
-        inf = (b_marca_grande(s) + b_antetitulo(s) + b_titular(s)
-               + b_subtitular(s) + b_fecha(s) + b_bio(s)
-               + b_hora(s) + b_meta(s, lugares) + b_logos(s, "logos-pie")
+        bajo = b_subtitular(s) + b_bio(s)
+        if s.get("foto"):
+            med, vertical = _marco(s["foto"], bajo)
+            if vertical: bajo = ""
+        inf = (b_marca_grande(s) + b_titular(s) + bajo + b_hora(s)
+               + b_meta(s, lugares) + b_logos(s, "logos-pie")
                + b_pie(s, tag, n, total))
-        foto = ""   # va al fondo, no a su fila
+        foto = ""
 
     # Retrato: foto y texto en dos columnas. Da aire a un nombre largo sin
     # tener que encoger la foto a una banda.
@@ -447,6 +510,12 @@ def receta(s, d, n, total):
     else:
         raise SystemExit(f"plantilla desconocida: {p}")
 
+    # La cabecera es la misma en todas las plantillas y se lleva el ciclo y
+    # el antetítulo: ya no se repiten en el cuerpo.
+    sup = b_cabecera(s, ciclos)
+    # Una foto en su fila va enmarcada y entera, nunca en banda recortada.
+    if foto and s.get("foto") and s["foto"].get("forma", "banda") != "sangre":
+        foto = _marco(s["foto"])[0]
     return sup, med, foto, inf
 
 
@@ -526,14 +595,13 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
                                  f"(hay {', '.join(TONOS)})")
             if s.get("plantilla") not in PLANTILLAS:
                 raise SystemExit(f"{pid}: plantilla desconocida «{s.get('plantilla')}»")
-            for k in ("marca_lugar", "ciclo", "logos", "logos_trat"):
+            for k in ("marca_lugar", "logos", "logos_trat"):
                 if i == 1 and k not in s and k in brief: s[k] = brief[k]
+            # el ciclo es de la publicación entera: encabeza todas las láminas
+            if "ciclo" not in s and "ciclo" in brief: s["ciclo"] = brief["ciclo"]
 
             fs0 = s.get("foto")
-            if (s["plantilla"] == "portada" or
-                    (fs0 and fs0.get("forma") == "sangre")):
-                # Sobre una foto a sangre siempre se escribe encima del velo,
-                # así que la superficie es oscura salvo que se diga lo contrario.
+            if fs0 and fs0.get("forma") == "sangre" and s["plantilla"] != "portada":
                 s.setdefault("superficie", "oscuro")
             z1, z2, zf, z3 = receta(s, d, i, total)
 
@@ -541,20 +609,15 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
             # fondo con un velo, y las zonas se le montan encima.
             fondo, extra = "", []
             fs = s.get("foto")
-            if s["plantilla"] == "portada" and fs:
-                f2 = dict(fs); f2["forma"] = "sangre"
-                # Si hay cresta arriba, el velo tiene que oscurecer los dos
-                # extremos: si no, el ciclo se pierde sobre una foto con detalle.
-                velo = s.get("velo") or ("v-ambos" if z1.strip() else "")
-                fondo = _foto(f2) + f'<div class="velo {velo}"></div>'
-                extra.append("con-sangre")
-                if fs.get("ajuste") == "entera": extra.append("con-entera")
+            if s["plantilla"] == "portada":
+                pass
             elif fs and fs.get("forma") == "sangre":
                 fondo = zf + f'<div class="velo {s.get("velo","")}"></div>'
                 zf = ""
                 extra.append("con-sangre")
             if s.get("alinear") == "der": extra.append("al-der")
             if s.get("recto"): extra.append("recto")
+            extra.append("p-" + s["plantilla"])
             if debug: extra.append("debug")
 
             suelo = s.get("suelo") or brief.get("suelo") or d.get("suelo", SUELO_DEF)

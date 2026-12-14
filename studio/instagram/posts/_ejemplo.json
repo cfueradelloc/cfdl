@@ -21,7 +21,8 @@
       "marca_lugar": "La Perecquiana — sólo si el lugar debe acreditarse arriba; normalmente basta la línea meta del pie",
       "ciclo": "en-voz-alta | la-magistral | 14-4 — clave de defaults.json, o un objeto {nombre, lema}",
 
-      "antetitulo": "cresta breve sobre el titular",
+      "antetitulo": "etiqueta de la cabecera (a la izquierda; a la derecha si hay ciclo)",
+      "cabecera": "dato a la derecha de la cabecera; por defecto la fecha en «portada», o el lema del ciclo",
       "titular": ["una", "lista de líneas para partir a mano", "o una cadena suelta"],
       "subtitular": "en serif, bajo el titular",
       "fecha": { "dia_semana": "viernes", "texto": "12 de diciembre", "anio": "2025" },
@@ -34,15 +35,11 @@
 
       "foto": {
         "src": "docs/gallery/envozalta-angela-1.jpg — desde la raíz del repo, o assets/… desde el módulo",
-        "encuadre": "50% 34% — object-position",
-        "forma": "banda (1080×608, ratio nativo, sin recorte) | caja | media | alta | sangre (lienzo entero)",
-        "ajuste": "entera — en «portada»: la foto a lo ancho, en su proporción, sin recorte",
         "tratamiento": "color (por defecto) | bn",
         "contraste": 1.12,
         "brillo": 1.0,
         "grano": false
       },
-      "velo": "v-ambos | v-alto | v-pleno — sólo con foto a sangre; oscurece para que el texto se lea encima",
 
       "fotos": [ { "src": "docs/gallery/welcome-summer-1.jpg" } ],
       "portadas": [ { "src": "assets/portadas/fricciones.jpg" } ],

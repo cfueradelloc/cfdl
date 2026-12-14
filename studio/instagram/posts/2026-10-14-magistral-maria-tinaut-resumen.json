@@ -5,24 +5,20 @@
   "slides": [
     {
       "plantilla": "portada",
-      "ciclo": "la-magistral",
       "foto": {
-        "src": "docs/gallery/magistral-tinaut-1.jpg",
-        "encuadre": "50% 30%"
+        "src": "docs/gallery/magistral-tinaut-1.jpg"
       },
-      "titular": [
-        "María",
-        "Tinaut"
-      ],
+      "titular": "María Tinaut",
       "fecha": {
         "texto": "14 de octubre",
         "anio": "2026"
       },
-      "alt": "María Tinaut ante las estanterías de La Perecquiana, con el manifiesto amarillo del colectivo desplegado entre las manos."
+      "alt": "María Tinaut ante las estanterías de La Perecquiana, con el manifiesto amarillo del colectivo desplegado entre las manos.",
+      "subtitular": "Representación y visibilidad butch en artes visuales"
     },
     {
       "plantilla": "pieza",
-      "antetitulo": "La Magistral — la conferencia",
+      "antetitulo": "La conferencia",
       "titular": [
         "Representación",
         "y visibilidad butch",
@@ -34,17 +30,18 @@
     {
       "plantilla": "portada",
       "foto": {
-        "src": "docs/gallery/magistral-tinaut-6.jpg",
-        "ajuste": "entera"
+        "src": "docs/gallery/magistral-tinaut-6.jpg"
       },
       "antetitulo": "A la escucha",
       "tipo": "Conferencia",
       "lugar": "perecquiana",
-      "alt": "María Tinaut y otra asistente, sentadas ante las estanterías de la librería, escuchan y sonríen."
+      "alt": "María Tinaut y otra asistente, sentadas ante las estanterías de la librería, escuchan y sonríen.",
+      "bio": "Miércoles 14 de octubre, en la librería: la conferencia, la conversación, la escucha."
     }
   ],
   "caption": {
     "texto": "María Tinaut traza cartografías y genealogías de la identidad butch a través de obras de épocas, estilos y orígenes diversos. La Magistral vuelve tras la primavera: la literatura, de nuevo, ante otros saberes.\n\nConferencia — Librería La Perecquiana, Valladolid\nMiércoles 14 de octubre de 2026\n\ncfdl.site",
     "etiquetas": []
-  }
+  },
+  "ciclo": "la-magistral"
 }
