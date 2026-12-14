@@ -594,6 +594,9 @@ def receta_cartel(s, d, n, total):
     elif p == "portada" and not tit and ante:
         tit, ante = ante, ""              # sin titular, la etiqueta crece
     cif = _cifra(s)
+    promovido = False
+    if not tit and p in ("evento", "recordatorio", "pieza") and s.get("subtitular"):
+        tit, promovido = s["subtitular"], True      # sin titular, sube el subtítulo
     if der is None:
         hora = " ".join(x for x in (h.get("prefijo"), h.get("texto")) if x)
         cuando = " — ".join(x for x in (f.get("dia_semana"), hora, f.get("anio")) if x)
@@ -602,7 +605,8 @@ def receta_cartel(s, d, n, total):
     if not izq: izq, der = der, ""
     sup = (f'<div class="c-cab"><span>{esc(izq)}</span>'
            f'<span class="der">{esc(der or "")}</span></div>') if (izq or der) else ""
-    sub = f'<div class="c-sub">{esc(s["subtitular"])}</div>' if s.get("subtitular") else ""
+    sub = (f'<div class="c-sub">{esc(s["subtitular"])}</div>'
+           if s.get("subtitular") and not promovido else "")
     bio = f'<div class="c-bio">{esc(s["bio"])}</div>' if s.get("bio") else ""
     cifra = f'<div class="c-cifra">{cif}</div>' if cif else ""
     pie = b_pie(s, tag, n, total)
