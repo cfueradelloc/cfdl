@@ -45,7 +45,7 @@
       },
       "velo": "v-ambos | v-alto | v-pleno — sólo con foto a sangre; oscurece para que el texto se lea encima",
 
-      "fotos": [ { "src": "docs/gallery/welcome-summer-2.jpg", "tratamiento": "duo" } ],
+      "fotos": [ { "src": "docs/gallery/welcome-summer-1.jpg", "tratamiento": "duo" } ],
       "portadas": [ { "src": "assets/portadas/fricciones.jpg" } ],
       "lado": "izq | der — en «retrato», de qué lado va la foto",
 

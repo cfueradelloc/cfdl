@@ -10,7 +10,7 @@
       "marca_cfdl": "logo-mono",
       "titular": ["Juan", "Navarro"],
       "fecha": { "dia_semana": "viernes", "texto": "15 de mayo" },
-      "foto": { "src": "docs/gallery/magistral-juan-3.jpg", "encuadre": "50% 38%", "tratamiento": "duo", "contraste": 1.2 },
+      "foto": { "src": "docs/gallery/magistral-juan-2.jpg", "encuadre": "50% 38%", "tratamiento": "duo", "contraste": 1.2 },
       "alt": "Juan Navarro durante La Magistral, foto a toda página en duotono ámbar."
     },
     {

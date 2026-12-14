@@ -62,6 +62,8 @@ gitignored and not kept anywhere: the build scripts rewrite it.
 - Moving something new to Drive: add it to `PATHS` in the script and to `.gitignore`,
   `git rm -r --cached` it, run the script (it copies, verifies, and only then replaces with a link).
 - Photos of real people and raw source material go here, never in git — the repo is public.
+- Files retired from the repo are archived here too, at the path they had (the previous favicon and
+  unused manifesto images under `docs/assets/`, the manifesto `.docx` sources under `skills/`).
 
 ### Drive folder structure (`…/Writing/CFDL`)
 

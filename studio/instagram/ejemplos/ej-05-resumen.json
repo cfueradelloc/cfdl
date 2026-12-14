@@ -8,8 +8,8 @@
     "antetitulo": "pasó en Welcome Summer",
     "titular": "El círculo",
     "fotos": [
-      { "src": "docs/gallery/welcome-summer-2.jpg", "tratamiento": "duo", "encuadre": "50% 40%" },
-      { "src": "docs/gallery/welcome-summer-5.jpg", "tratamiento": "duo" },
+      { "src": "docs/gallery/welcome-summer-1.jpg", "tratamiento": "duo", "encuadre": "50% 40%" },
+      { "src": "docs/gallery/welcome-summer-3.jpg", "tratamiento": "duo" },
       { "src": "docs/gallery/welcome-summer-7.jpg", "tratamiento": "duo" }
     ],
     "bio": "Una tarde de junio en la librería: se leyó de pie, sentados en el suelo y desde el sofá verde.",
