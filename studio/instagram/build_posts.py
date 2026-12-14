@@ -20,7 +20,7 @@ este archivo emite estructura y propiedades personalizadas.
     python3 build_posts.py --lint --verificar --indice
     bash render.sh
 """
-import os, sys, json, glob, re, html, datetime
+import os, sys, json, glob, re, html, datetime, copy
 
 HERE  = os.path.dirname(os.path.abspath(__file__))
 RAIZ  = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -935,7 +935,7 @@ def main():
     # Sólo el HTML generado: _shared.css se escribe a mano y debe sobrevivir.
     for f in glob.glob(os.path.join(SRC, "*.html")): os.remove(f)
 
-    briefs, avisos, hechos = [], [], []
+    briefs, avisos, hechos, gemelos = [], [], [], []
     for fp in fich:
         with open(fp, encoding="utf-8") as fh: b = json.load(fh)
         b.setdefault("id", os.path.splitext(os.path.basename(fp))[0])
@@ -943,6 +943,17 @@ def main():
         cap = sidecars(b, d)
         briefs.append(b)
         if "--lint" in a: avisos += lint(b, d, cap)
+        # --oscuro: cada publicación sale además en negro, en out/<id>-oscuro/.
+        # Lo blanco pasa a negro; lo que ya era zafiro se queda.
+        if "--oscuro" in a and b["id"] not in ejemplos:
+            g = copy.deepcopy(b)
+            g["id"] += "-oscuro"
+            if g.get("suelo", "blanco") == "blanco": g["suelo"] = "negro"
+            for sl in g["slides"]:
+                if sl.get("suelo") == "blanco": sl["suelo"] = "negro"
+            hechos += emit(g, d, tema, fmt, debug)
+            sidecars(g, d)
+            gemelos.append(g)
 
     # render.sh no puede adivinar el tamaño de ventana de cada página: se lo
     # decimos aquí, en texto plano, para no meter jq ni python en el bash.
@@ -958,7 +969,7 @@ def main():
             if b["id"] not in ejemplos: avisos += verificar(b, cal)
 
     if "--indice" in a:
-        indice(briefs, d, hechos)
+        indice(briefs + gemelos, d, hechos)
         print("hoja de entrada/salida → out/index.html")
 
     porfmt = {}

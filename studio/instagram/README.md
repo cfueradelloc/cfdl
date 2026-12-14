@@ -123,6 +123,8 @@ Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
   a la izquierda (el ciclo o el `antetitulo`), dato a la derecha (la fecha en `portada`,
   o lo que diga `"cabecera"`)—; en medio, el contenido; abajo, la marca y la paginación.
   Todo el texto comparte el mismo margen izquierdo.
+- **Versión oscura.** `python3 build_posts.py --oscuro` saca además cada publicación en
+  negro, en `out/<id>-oscuro/`: texto crema, marca ámbar, la misma hoja.
 - **Fotos enmarcadas, enteras, en color natural.** Nunca se escribe encima de una foto ni
   se recorta: va dentro de los márgenes, en su proporción. Si es vertical, el
   `subtitular` y la `bio` van a su lado; si es apaisada, debajo del titular.

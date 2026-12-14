@@ -116,11 +116,13 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .stage.suelo-negro {
   --bg:var(--tinta); --text:var(--cera);
   --c-muted:color-mix(in srgb, var(--cera) 66%, transparent);
-  --c-rule:color-mix(in srgb, var(--cera) 28%, transparent);
+  --c-rule:var(--cera);
   --accent:var(--ambar); --c-marca:var(--ambar);
 }
 .stage.suelo-zafiro {
   --bg:var(--zafiro); --text:var(--cera);
+  --c-muted:color-mix(in srgb, var(--cera) 72%, transparent);
+  --c-rule:var(--cera);
   --accent:var(--cera); --c-marca:var(--cera);
 }
 /* Sobre una foto a sangre manda el velo, que es negro: letra crema, marca ámbar. */
