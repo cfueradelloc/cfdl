@@ -5,7 +5,8 @@
     {
       "plantilla": "cita",
       "cita": {
-        "texto": "La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar"
+        "texto": "La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar",
+        "acento": "fuera de lugar"
       },
       "alt": "Fragmento del manifiesto en negro sobre blanco: «La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar».",
       "antetitulo": "Manifiesto",

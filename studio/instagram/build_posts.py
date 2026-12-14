@@ -519,6 +519,169 @@ def receta(s, d, n, total):
     return sup, med, foto, inf
 
 
+# ── el cartel ──────────────────────────────────────────────────────────────
+# Segundo estilo de lámina (`"estilo": "cartel"`): la letra es la imagen. El
+# nombre ocupa media hoja, la fecha se escribe en cifras enormes («27.11») y la
+# foto va en un solo color. Mismos briefs, misma paleta; cambia la composición.
+def _cifra(s):
+    """«27 de noviembre» → «27.11». Vacío si la fecha no se deja leer."""
+    m = re.match(r"\s*(\d{1,2}) de (\w+)", (s.get("fecha") or {}).get("texto", ""))
+    if not m or m.group(2).lower() not in MESES: return ""
+    return f"{int(m.group(1))}.{MESES.index(m.group(2).lower()) + 1:02d}"
+
+
+def _lineas_c(v, ancho=11):
+    """Parte un titular en líneas cortas: en el cartel cada palabra pesa."""
+    if isinstance(v, list): return v
+    out, cur = [], ""
+    for w in str(v).split():
+        if cur and len(cur) + 1 + len(w) > ancho: out.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    return out + ([cur] if cur else [])
+
+
+def _cuerpo_c(lineas, tope, alto):
+    """El cuerpo sale de la línea más larga y del alto disponible. Minion, con
+    el interletrado cerrado, ronda los 0,45 em por carácter."""
+    m = max(len(l) for l in lineas)
+    return int(min(tope, 936 / (0.45 * max(m, 4)), alto / (0.84 * len(lineas))))
+
+
+def _titular_c(lineas, tope=262, alto=700):
+    if not lineas: return ""
+    return (f'<div class="c-tit" style="font-size:{_cuerpo_c(lineas, tope, alto)}px">'
+            + "<br>".join(esc(l) for l in lineas) + "</div>")
+
+
+def _alto_tit(lineas, tope, alto=9999):
+    """Alto en px que ocupará _titular_c con esos mismos argumentos."""
+    if not lineas: return 0
+    return int(_cuerpo_c(lineas, tope, alto) * (0.84 * len(lineas) + 0.04))
+
+
+# Alto útil de la lámina de feed (1350) sin márgenes, cabecera ni separaciones.
+_UTIL = 1350 - 66 - 60 - 30 - 26 * 3
+
+
+def _foto_c(f, alto=640, ancho=468):
+    """La foto del cartel: en un solo color (crema y negro) salvo
+    `"tratamiento": "color"`. `zoom` y `encuadre` la acercan dentro de su
+    marco — sólo para perder fondo, nunca para cortar a nadie."""
+    wh = medidas(f["src"]) or (3, 4)
+    w = min(ancho, alto * wh[0] / wh[1])
+    st = [f"width:{w:.0f}px", f"aspect-ratio:{wh[0]}/{wh[1]}"]
+    if f.get("zoom"):      st.append(f'--zoom:{f["zoom"]}')
+    if f.get("encuadre"):  st.append(f'--origen:{f["encuadre"]}')
+    if f.get("contraste"): st.append(f'--foto-contraste:{f["contraste"]}')
+    if f.get("brillo"):    st.append(f'--foto-brillo:{f["brillo"]}')
+    cls = "c-foto color" if f.get("tratamiento") == "color" else "c-foto"
+    return (f'<div class="{cls}" style="{";".join(st)}">'
+            f'<img src="{esc(ruta(f["src"]))}" alt=""></div>')
+
+
+def receta_cartel(s, d, n, total):
+    lugares, ciclos, tag = d["lugares"], d["ciclos"], d["tag"]
+    p = s["plantilla"]
+    if p not in ("evento", "recordatorio", "portada", "cita", "pieza", "datos", "ciclo"):
+        return receta(s, d, n, total)
+    c = resolver(s["ciclo"], ciclos) if s.get("ciclo") else {}
+    f, h = s.get("fecha") or {}, s.get("hora") or {}
+    tit, ante = s.get("titular"), s.get("antetitulo", "")
+    izq, der = c.get("nombre", ""), s.get("cabecera")
+    if p == "ciclo" and not tit:
+        tit, izq = c.get("nombre", ""), ""
+        if der is None: der = c.get("lema", "")
+    elif p == "portada" and not tit and ante:
+        tit, ante = ante, ""              # sin titular, la etiqueta crece
+    cif = _cifra(s)
+    if der is None:
+        hora = " ".join(x for x in (h.get("prefijo"), h.get("texto")) if x)
+        cuando = " — ".join(x for x in (f.get("dia_semana"), hora, f.get("anio")) if x)
+        der = ante if (izq and ante) else cuando
+    if not izq: izq = ante
+    if not izq: izq, der = der, ""
+    sup = (f'<div class="c-cab"><span>{esc(izq)}</span>'
+           f'<span class="der">{esc(der or "")}</span></div>') if (izq or der) else ""
+    sub = f'<div class="c-sub">{esc(s["subtitular"])}</div>' if s.get("subtitular") else ""
+    bio = f'<div class="c-bio">{esc(s["bio"])}</div>' if s.get("bio") else ""
+    cifra = f'<div class="c-cifra">{cif}</div>' if cif else ""
+    pie = b_pie(s, tag, n, total)
+    meta = b_meta(s, lugares)
+    med = foto = ""
+    abajo = lambda x: f'<div class="c-bajo"><div class="c-lado">{x}</div></div>' if x else ""
+
+    if p in ("evento", "recordatorio"):
+        cab = cifra + '<div class="c-filete"></div>' if cif else b_fecha(s)
+        inf = meta + b_aforo(s) + b_logos(s, "logos-pie") + pie
+        h_inf = 100 + 46 * bool(meta) + 46 * bool(s.get("aforo"))
+        if s.get("foto"):
+            # con foto la cifra cede sitio: la foto va abajo, entera
+            ls = _lineas_c(tit or "", 14)
+            med = cab.replace("c-cifra", "c-cifra menor") + _titular_c(ls, 150, 270) + sub
+            resto = (_UTIL - h_inf - (350 if cif else 90) - _alto_tit(ls, 150, 270)
+                     - (130 if sub else 0))
+            foto = ('<div class="c-bajo">'
+                    + _foto_c(s["foto"], max(260, min(520, resto)), 936) + '</div>')
+        elif cif:
+            med = cab + _titular_c(_lineas_c(tit or "", 14), 190, 360) + sub + bio
+        else:
+            # sin fecha: el titular arriba, lo secundario abajo
+            med = b_marca_grande(s) + _titular_c(_lineas_c(tit or "", 14), 262, 620)
+            foto = abajo(sub + bio)
+
+    elif p == "portada":
+        inf = meta + b_logos(s, "logos-pie") + pie
+        resto = _UTIL - 100 - 46 * bool(meta)
+        ls = _lineas_c(tit or "")
+        if s.get("foto"):
+            vertical = vertical_de(s["foto"])
+            lado = cifra + (sub.replace("c-sub", "c-sub claro") or bio)
+            if vertical:
+                med = _titular_c(ls, 262, 450)
+                ph = _foto_c(s["foto"], min(640, resto - _alto_tit(ls, 262, 450)), 468)
+            else:
+                wh = medidas(s["foto"]["src"]) or (3, 2)
+                h_l = (150 if cif else 0) + (60 if (sub or bio) else 0)
+                h_f = min(936 * wh[1] / wh[0],
+                          max(380, resto - h_l - 26 - _alto_tit(ls, 220)))
+                med = _titular_c(ls, 220, resto - h_l - 26 - h_f)
+                ph = _foto_c(s["foto"], h_f, 936)
+            foto = (f'<div class="c-bajo {"mv" if vertical else "mh"}">'
+                    + (f'<div class="c-lado">{lado}</div>' if lado else "") + ph + '</div>')
+        else:
+            med = b_marca_grande(s) + _titular_c(ls, 262, 620) + sub + bio
+
+    elif p == "cita":
+        q = s.get("cita") or {}
+        t = esc(q.get("texto", ""))
+        n_ = len(q.get("texto", ""))
+        fs = 170 if n_ <= 60 else 148 if n_ <= 85 else 124 if n_ <= 120 else 104 if n_ <= 170 else 86
+        if q.get("acento") and esc(q["acento"]) in t:
+            t = t.replace(esc(q["acento"]), f'<span class="ac">{esc(q["acento"])}</span>', 1)
+        med = f'<div class="c-cita" style="font-size:{fs}px">{t}</div>'
+        inf = b_logos(s, "logos-pie") + pie
+
+    elif p == "pieza":
+        med = _titular_c(_lineas_c(tit or "", 16), 200, 600) + sub + b_tecnica(s)
+        foto = abajo(bio)
+        inf = b_logos(s, "logos-pie") + pie
+
+    elif p == "datos":
+        med = _titular_c(_lineas_c(tit or "", 16), 200, 420)
+        foto = abajo(b_datos(s))
+        inf = b_aforo(s) + b_logos(s, "logos-pie") + pie
+
+    else:  # ciclo
+        med = _titular_c(_lineas_c(tit or ""), 220, 420) + sub + b_agenda(s) + b_hora(s)
+        inf = meta + b_aforo(s) + b_logos(s, "logos-pie") + pie
+    return sup, med, foto, inf
+
+
+def vertical_de(f):
+    wh = medidas(f["src"]) or (3, 4)
+    return wh[0] < wh[1]
+
+
 # ── canario ────────────────────────────────────────────────────────────────
 CANARIO = (
  "addEventListener('load',function(){"
@@ -603,7 +766,8 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
             fs0 = s.get("foto")
             if fs0 and fs0.get("forma") == "sangre" and s["plantilla"] != "portada":
                 s.setdefault("superficie", "oscuro")
-            z1, z2, zf, z3 = receta(s, d, i, total)
+            estilo = s.get("estilo") or brief.get("estilo") or d.get("estilo", "hoja")
+            z1, z2, zf, z3 = (receta_cartel if estilo == "cartel" else receta)(s, d, i, total)
 
             # Portada y cualquier lámina con foto «sangre»: la imagen va al
             # fondo con un velo, y las zonas se le montan encima.
@@ -618,6 +782,7 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
             if s.get("alinear") == "der": extra.append("al-der")
             if s.get("recto"): extra.append("recto")
             extra.append("p-" + s["plantilla"])
+            if estilo == "cartel": extra.append("e-cartel")
             if debug: extra.append("debug")
 
             suelo = s.get("suelo") or brief.get("suelo") or d.get("suelo", SUELO_DEF)
@@ -948,6 +1113,7 @@ def main():
         if "--oscuro" in a and b["id"] not in ejemplos:
             g = copy.deepcopy(b)
             g["id"] += "-oscuro"
+            g["estilo"] = "cartel"
             if g.get("suelo", "blanco") == "blanco": g["suelo"] = "negro"
             for sl in g["slides"]:
                 if sl.get("suelo") == "blanco": sl["suelo"] = "negro"

@@ -44,6 +44,11 @@ type-only slide always beats a bad crop. Photos are always framed whole, in natu
 colour, inside the margins — never full-bleed, never with text on top, never cropped.
 A `portada` is the cover: ruled header (cycle left, date right), the photo, then the name
 very large; with a portrait photo the `subtitular`/`bio` sit beside it.
+There is a second, bolder style, `"estilo": "cartel"` (what `--oscuro` renders): giant
+name, the date as giant numerals, monochrome cream-and-black photos, secondary text
+resting on the footer. Photo `zoom`/`encuadre` may only lose background, never cut a
+person; look at the render after setting them.
+
 The collective's photo rules apply here too (see "Photo curation" in `CLAUDE.md` and
 `studio/gallery/README.md`): **look at every photo before using it** (open the file, and open the render afterwards) and reject any where a person is cut by the edge of the frame — in the photo's own framing or in the slide; **never crop through a head**, no near-duplicate shots in one
 carousel, and use the treated copies in `docs/gallery/` — never re-treat them.

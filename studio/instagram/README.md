@@ -123,8 +123,15 @@ Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
   a la izquierda (el ciclo o el `antetitulo`), dato a la derecha (la fecha en `portada`,
   o lo que diga `"cabecera"`)—; en medio, el contenido; abajo, la marca y la paginación.
   Todo el texto comparte el mismo margen izquierdo.
+- **El cartel** (`"estilo": "cartel"`, en la publicación o en la lámina). Segundo estilo,
+  sobre los mismos briefs: el nombre ocupa media lámina, la fecha se escribe en cifras
+  («27.11») en el color de acento, lo secundario se apoya en el pie y el vacío no se
+  reparte. Las fotos salen en un solo color, crema y negro (`"tratamiento": "color"` las
+  deja como son); `"zoom"` y `"encuadre"` las acercan dentro de su marco — sólo para
+  perder fondo, nunca para cortar a nadie. En una cita, `"acento": "…"` pinta esas
+  palabras. Vale sobre los tres suelos.
 - **Versión oscura.** `python3 build_posts.py --oscuro` saca además cada publicación en
-  negro, en `out/<id>-oscuro/`: texto crema, marca ámbar, la misma hoja.
+  negro y en cartel, en `out/<id>-oscuro/`; `out/oscuro.html` las reúne.
 - **Fotos enmarcadas, enteras, en color natural.** Nunca se escribe encima de una foto ni
   se recorta: va dentro de los márgenes, en su proporción. Si es vertical, el
   `subtitular` y la `bio` van a su lado; si es apaisada, debajo del titular.

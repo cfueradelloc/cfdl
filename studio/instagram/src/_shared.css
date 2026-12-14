@@ -504,3 +504,70 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 /* Portada con foto apaisada: la foto ya ocupa media hoja, el titular baja. */
 .stage.p-portada:has(.marco.mh) { --hero-max:108px; }
 .stage.p-portada:has(.marco.mh):has(.hero br) .marco.mh img { max-height:540px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   EL CARTEL — "estilo": "cartel"
+   La letra es la imagen: el nombre ocupa media hoja, la fecha va en cifras
+   enormes y la foto en un solo color. Todo arranca arriba y a la izquierda;
+   el vacío queda abajo, sin repartir.
+   ═════════════════════════════════════════════════════════════════════════ */
+.stage.e-cartel { --m-top:66px; --m-bot:60px; --m-x:72px;
+                  grid-template-rows:auto auto 1fr auto; row-gap:26px; }
+.stage.e-cartel .zona-med  { align-self:start; }
+.stage.e-cartel .zona-foto { align-self:stretch; display:flex; align-items:flex-end; }
+.stage.e-cartel .zona-foto:empty { display:block; }
+
+.c-cab { display:flex; justify-content:space-between; gap:var(--gutter);
+         font-family:var(--sans); font-size:22px; letter-spacing:.16em;
+         text-transform:uppercase; line-height:1.3; }
+.c-cab .der { color:var(--c-muted); text-align:right; }
+
+.c-tit  { font-family:var(--serif); line-height:.84; letter-spacing:-.025em;
+          margin-left:-.045em; padding-top:.04em; }
+.c-cita { font-family:var(--serif); line-height:.93; letter-spacing:-.02em;
+          margin-left:-.04em; padding-top:.08em; }
+.c-cita .ac { color:var(--accent); }
+.c-cifra { font-family:var(--sans); color:var(--accent); font-size:352px;
+           line-height:.8; letter-spacing:-.045em; margin-left:-16px; padding-top:34px; }
+.c-filete { border-top:1px solid var(--c-rule); margin:44px 0 26px; }
+.c-sub { font-family:var(--serif); font-size:40px; line-height:1.14;
+         color:var(--c-muted); margin-top:30px; max-width:820px; }
+.c-sub.claro { color:var(--text); margin-top:0; }
+.c-bio { font-family:var(--serif); font-size:34px; line-height:1.22;
+         color:var(--c-muted); margin-top:26px; max-width:820px; }
+
+/* la foto, abajo: junto al texto si es vertical, encima de él si es apaisada */
+.c-bajo { display:flex; justify-content:space-between; align-items:flex-end;
+          gap:36px; width:100%; }
+.c-bajo .c-lado { flex:1; min-width:0; }
+.c-bajo .c-cifra { font-size:150px; margin:0 0 26px -6px; padding:0; }
+.c-bajo .c-bio { margin-top:0; color:var(--text); }
+.c-bajo.mh { flex-direction:column-reverse; align-items:stretch; gap:26px; }
+.c-bajo.mh .c-lado { display:flex; align-items:flex-end; gap:36px; flex:none; }
+.c-bajo.mh .c-cifra { margin-bottom:0; }
+.c-cols { display:flex; gap:36px; align-items:flex-start; }
+.c-cols .c-sub { font-size:34px; }
+
+/* un solo color: gris con contraste, multiplicado sobre crema */
+.c-foto { flex:none; overflow:hidden; background:var(--cera); }
+.c-foto img { display:block; width:100%; height:100%; object-fit:cover;
+              transform:scale(var(--zoom, 1)); transform-origin:var(--origen, 50% 50%);
+              filter:grayscale(1) contrast(var(--foto-contraste, 1.18)) brightness(var(--foto-brillo, 1.04));
+              mix-blend-mode:multiply; }
+.c-foto.color { background:none; }
+.c-foto.color img { filter:none; mix-blend-mode:normal; }
+
+.stage.e-cartel .meta { margin-top:0; }
+.stage.e-cartel .pie  { margin-top:calc(var(--u)*5); }
+.stage.e-cartel .datos { margin-top:calc(var(--u)*7); }
+
+/* lo secundario, abajo: el titular arriba y el resto apoyado en el pie */
+.c-cifra.menor { font-size:296px; padding-top:22px; }
+.c-bajo > .c-lado:only-child .c-bio,
+.c-bajo > .c-lado:only-child .c-sub { color:var(--text); margin-top:0; max-width:820px;
+                                      font-size:40px; line-height:1.16; }
+.c-bajo > .c-lado:only-child .c-sub + .c-bio { margin-top:22px; }
+.stage.e-cartel .c-bajo .datos { margin-top:0; }
+.stage.e-cartel .c-bajo .datos .fila { border-top:1px solid var(--c-rule);
+                                       padding:22px 0; margin:0; align-items:baseline; }
+.stage.e-cartel .c-bajo .datos .v { font-size:44px; line-height:1.1; }
