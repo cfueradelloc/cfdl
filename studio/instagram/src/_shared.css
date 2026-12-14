@@ -44,12 +44,12 @@
   /* Escala tipográfica. Nada por debajo de 20px: en el feed una imagen de
      1080 se muestra a ~430pt, así que 20px ≈ 8px reales en pantalla. */
   --fs-display: 108px;  --lh-display: 0.98;
-  --fs-hero:     92px;  --lh-hero:    0.98;
-  --fs-sub:      40px;  --lh-sub:     1.15;
+  --fs-hero:    100px;  --lh-hero:    0.98;
+  --fs-sub:      42px;  --lh-sub:     1.15;
   /* La fecha es la carga útil de un cartel de evento, no una etiqueta más.
      Va en serif de display, no en sans versaleada como el resto de la cresta. */
-  --fs-fecha:    56px;  --lh-fecha:   1.05;
-  --fs-hora:     26px;  --track-hora: 0.16em;
+  --fs-fecha:    66px;  --lh-fecha:   1.05;
+  --fs-hora:     28px;  --track-hora: 0.16em;
 
   /* «Fuera de lugar», literal: un solo elemento por cartel se sale de la
      retícula. Tope 50px — la rejilla de perfil recorta 34px por lado, así que
@@ -59,9 +59,9 @@
   /* Agenda del ciclo: escala propia. Heredaba --fs-fecha (56px, la fecha-carga)
      y desbordaba su columna hasta pisar los nombres. */
   --fs-agenda: 26px;  --agenda-col: 310px;
-  --fs-body:     30px;  --lh-body:    1.45;
-  --fs-label:    22px;  --track-label: 0.28em;
-  --fs-tag:      20px;  --track-tag:  0.14em;
+  --fs-body:     34px;  --lh-body:    1.45;
+  --fs-label:    24px;  --track-label: 0.2em;
+  --fs-tag:      22px;  --track-tag:  0.14em;
 
   /* Foto */
   --foto-h: 608px;              /* «banda»: 1080 × 608 ≈ 16:9, sin recorte */
@@ -103,9 +103,33 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
 /* Superficie oscura: misma inversión que body.theme-dark en el sitio. */
-.stage           { --c-muted:var(--muted);      --c-rule:var(--border); }
-.stage.sup-oscuro { --c-muted:var(--band-muted); --c-rule:var(--band-rule);
-                    background:var(--band-bg); color:var(--band-fg); }
+/* LOS SUELOS — los tres fondos de cfdl.site (docs/assets/css/base.css), y nada
+   más: negro, blanco y zafiro. Sin papel, sin grises, sin pasteles. Sobre lo
+   oscuro la letra es crema y lo secundario la misma crema al 66 %; sobre blanco,
+   negro y zafiro. El ámbar es sólo la marca y un acento mínimo, y nunca pisa
+   el zafiro: juntos y a plena tinta se pelean. */
+.stage, .stage.suelo-negro {
+  --bg:var(--tinta); --text:var(--cera);
+  --c-muted:color-mix(in srgb, var(--cera) 66%, transparent);
+  --c-rule:color-mix(in srgb, var(--cera) 28%, transparent);
+  --accent:var(--ambar); --c-marca:var(--ambar); --velo-col:var(--tinta);
+}
+.stage.suelo-blanco {
+  --bg:white; --text:var(--tinta);
+  --c-muted:var(--zafiro); --c-rule:var(--tinta);
+  --accent:var(--zafiro); --c-marca:var(--tinta);
+}
+.stage.suelo-zafiro {
+  --bg:var(--zafiro); --text:var(--cera);
+  --accent:var(--cera); --c-marca:var(--cera);
+}
+/* Sobre una foto a sangre manda el velo, que es negro: letra crema, marca ámbar. */
+.stage.con-sangre {
+  --bg:var(--tinta); --text:var(--cera);
+  --c-muted:color-mix(in srgb, var(--cera) 78%, transparent);
+  --c-rule:color-mix(in srgb, var(--cera) 28%, transparent);
+  --accent:var(--ambar); --c-marca:var(--ambar);
+}
 
 /* Fila explícita por zona. Sin esto, una zona vacía con display:none sale del
    flujo y las demás se recolocan: la zona media caía en la fila «auto» y el pie
@@ -123,11 +147,11 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
    Regla de marca: el texto fuente se escribe en caja normal; el CSS hace las
    mayúsculas. Y el acento (--accent) es puntuación —un punto, una regla, un
    separador— nunca un campo. */
-.sans, .kicker, .marca-lugar, .strapline, .fecha, .meta, .aforo, .tag, .pag, .sigla, .agenda .f {
+.sans, .kicker, .marca-lugar, .strapline, .fecha, .hora, .meta, .aforo, .tag, .pag, .sigla, .cita-src, .agenda .f {
   font-family:var(--sans);
 }
 .serif, .hero, .sub, .bio, .cita-txt, .agenda .n { font-family:var(--serif); }
-.ital { font-style:italic; }
+.ital { }
 
 .marca-lugar { font-size:var(--fs-label); letter-spacing:var(--track-label);
                text-transform:uppercase; }
@@ -143,17 +167,15 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
    claros, ámbar y rosa, prestan su versión oscurecida justo para esto. */
 .kicker, .strapline {
   font-size:var(--fs-label); letter-spacing:var(--track-label);
-  text-transform:uppercase; color:var(--accent);
+  text-transform:uppercase; color:var(--c-muted);
 }
-/* Sobre banda oscura manda la banda: ahí el acento ES el fondo. */
-.stage.sup-oscuro .kicker, .stage.sup-oscuro .strapline { color:var(--c-muted); }
 
-.hero { font-size:var(--fs-hero); line-height:var(--lh-hero); font-style:italic; }
-.sub  { font-size:var(--fs-sub);  line-height:var(--lh-sub);  font-style:italic;
+.hero { font-size:var(--fs-hero); line-height:var(--lh-hero); }
+.sub  { font-size:var(--fs-sub);  line-height:var(--lh-sub); 
         color:var(--c-muted); }
-.display { font-size:var(--fs-display); line-height:var(--lh-display); font-style:italic; }
+.display { font-size:var(--fs-display); line-height:var(--lh-display); }
 
-.fecha { font-family:var(--serif); font-style:italic;
+.fecha { font-family:var(--serif);
          font-size:var(--fs-fecha); line-height:var(--lh-fecha);
          margin-left:calc(var(--desplazo) * -1); }
 .hora  { font-size:var(--fs-hora); letter-spacing:var(--track-hora);
@@ -171,7 +193,7 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .tag .sep, .meta .sep { color:var(--accent); margin:0 .5em; }
 .fecha .anio { color:var(--c-muted); }
 
-.rule  { border:none; border-top:2px solid var(--c-rule); width:96px; }
+.rule  { border:none; border-top:1px solid var(--c-rule); width:96px; }
 .dot   { display:inline-block; width:.3em; height:.3em; border-radius:50%;
          background:var(--accent); vertical-align:.12em; }
 
@@ -191,19 +213,7 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .foto.f-sangre { height:var(--H); position:absolute; inset:0; z-index:0; }
 
 .foto.t-bn    img { filter:grayscale(1) contrast(var(--foto-contraste)) brightness(var(--foto-brillo)); }
-.foto.t-color img { filter:none; }
-/* Duotono canónico: mapa de gradiente en SVG (más predecible que los modos de
-   fusión). build_posts.py inyecta el <filter id="duo"> por página, con los
-   tableValues calculados desde --duo-dark/--duo-light del tema activo.
-   El orden importa: los filtros se aplican de izquierda a derecha. */
-.foto.t-duo   img { filter:contrast(var(--foto-contraste)) url(#duo); }
-.foto.t-duo-suave img { filter:contrast(var(--foto-contraste)) url(#duo); opacity:.86; }
-/* Alternativa por si un filtro choca con overflow/border-radius. */
-.foto.t-duo-mix { background:var(--duo-dark); }
-.foto.t-duo-mix img { filter:grayscale(1) contrast(1.1); mix-blend-mode:screen; }
-.foto.t-duo-mix::after { content:""; position:absolute; inset:0;
-  background:var(--duo-light); mix-blend-mode:multiply; }
-
+.foto.t-color img { filter:brightness(var(--foto-brillo)); }
 .foto.grano::before {
   content:""; position:absolute; inset:0; pointer-events:none;
   opacity:.10; mix-blend-mode:multiply;
@@ -213,7 +223,7 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 /* ── Portadas de libros ───────────────────────────────────────────────────── */
 .portadas { display:flex; gap:var(--gutter); align-items:flex-end; }
 .portadas img { height:220px; width:auto; display:block;
-                border:1px solid var(--border); }
+                border:1px solid var(--c-rule); }
 
 /* ── Agenda (plantilla «ciclo») ───────────────────────────────────────────── */
 .agenda { display:grid; row-gap:calc(var(--u)*3); }
@@ -224,18 +234,18 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .agenda .f { font-size:var(--fs-agenda); letter-spacing:var(--track-hora);
              text-transform:uppercase; color:var(--c-muted); line-height:1.3;
              white-space:nowrap; }
-.agenda .n { font-size:var(--fs-sub); font-style:italic; line-height:1.15; }
+.agenda .n { font-size:var(--fs-sub); line-height:1.15; }
 
 /* ── Cita ─────────────────────────────────────────────────────────────────── */
 .cita-txt { font-size:var(--fs-display); line-height:var(--lh-display);
-            font-style:italic; text-indent:-0.42em; }
+            text-indent:-0.42em; }
 .cita-src { font-size:var(--fs-label); letter-spacing:var(--track-label);
             text-transform:uppercase; color:var(--c-muted); }
 
 /* ── Pie: marca de contacto y paginación ──────────────────────────────────── */
-.pie { display:flex; align-items:baseline; justify-content:space-between;
+.pie { display:flex; align-items:center; justify-content:space-between;
         gap:var(--gutter); }
-.pie .izq { display:flex; align-items:baseline; gap:calc(var(--gutter)*1.5); }
+.pie .izq { display:flex; align-items:center; gap:calc(var(--gutter)*1.5); }
 .pag { font-size:var(--fs-tag); letter-spacing:var(--track-tag); color:var(--c-muted); }
 .pag .hoy { color:var(--accent); }
 
@@ -268,8 +278,10 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
    con filtros para que entren en la paleta en vez de pegar un rectángulo de
    otra marca encima del cartel.
    ═════════════════════════════════════════════════════════════════════════ */
-.marca      { display:block; color:currentColor; }
-.marca-fila { display:flex; align-items:center; gap:calc(var(--gutter)*0.6); }
+.marca      { display:block; color:var(--c-marca); height:var(--marca-h, 52px); width:auto; }
+.marca-fila { display:flex; align-items:center; }
+.marca-grande .marca { height:var(--marca-grande-h, 168px); }
+.marca-grande + * { margin-top:calc(var(--u)*8); }
 
 .logos {
   display:flex; align-items:center; flex-wrap:wrap;
@@ -313,13 +325,20 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
     var(--velo-col) 0%, color-mix(in srgb,var(--velo-col) 30%,transparent) 45%,
     transparent 100%); }
 .velo.v-ambos { background:linear-gradient(to bottom,
-    color-mix(in srgb,var(--velo-col) 86%,transparent) 0%,
-    color-mix(in srgb,var(--velo-col) 26%,transparent) 18%,
-    color-mix(in srgb,var(--velo-col) 14%,transparent) 44%,
-    color-mix(in srgb,var(--velo-col) 74%,transparent) 74%,
+    color-mix(in srgb,var(--velo-col) 88%,transparent) 0%,
+    color-mix(in srgb,var(--velo-col) 70%,transparent) 12%,
+    color-mix(in srgb,var(--velo-col) 10%,transparent) 30%,
+    color-mix(in srgb,var(--velo-col) 10%,transparent) 48%,
+    color-mix(in srgb,var(--velo-col) 80%,transparent) 76%,
     var(--velo-col) 100%); }
-.stage           { --velo-col:var(--band-bg); }
-.stage.sup-claro { --velo-col:var(--band-bg); }
+/* La foto entera: a lo ancho, en su proporción, arriba; el texto va debajo,
+   sobre el negro. Para las apaisadas con gente — a sangre perderían los lados
+   y con ellos alguna cabeza. */
+.foto.f-sangre.entera { display:flex; align-items:center;
+                        padding-bottom:var(--entera-pie, 300px); }
+.foto.f-sangre.entera img { height:auto; }
+.stage.con-entera .velo { display:none; }
+.stage.con-entera { --c-marca:var(--ambar); }
 
 /* Dos columnas: foto a un lado, texto al otro. */
 .par { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--gutter)*1.6);
@@ -351,7 +370,7 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 }
 .programa .h { font-family:var(--sans); font-size:var(--fs-hora);
                letter-spacing:var(--track-hora); color:var(--accent); }
-.programa .t { font-family:var(--serif); font-style:italic;
+.programa .t { font-family:var(--serif);
                font-size:var(--fs-sub); line-height:1.15; }
 .programa .d { font-family:var(--serif); font-size:var(--fs-tag2, 24px);
                line-height:1.4; color:var(--c-muted); margin-top:calc(var(--u)*1); }
@@ -362,11 +381,11 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .datos .k { font-family:var(--sans); font-size:var(--fs-label);
             letter-spacing:var(--track-label); text-transform:uppercase;
             color:var(--c-muted); }
-.datos .v { font-family:var(--serif); font-size:var(--fs-sub); font-style:italic;
+.datos .v { font-family:var(--serif); font-size:var(--fs-sub);
             line-height:1.2; }
 
 .numero { font-family:var(--serif); font-size:var(--fs-numero, 300px);
-          line-height:0.82; font-style:italic; }
+          line-height:0.82; }
 .numero .u { font-size:0.3em; font-style:normal; font-family:var(--sans);
              letter-spacing:var(--track-label); text-transform:uppercase;
              color:var(--c-muted); }
@@ -432,4 +451,11 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 :root.f-historia .stage.debug .zona-sup::before {
   content:""; position:absolute; left:0; right:0; top:0; height:var(--m-top);
   background:rgba(255,0,160,.10); pointer-events:none;
+}
+
+/* Con foto en su fila (banda, caja…) el texto comparte el alto con ella: la
+   escala baja un punto y la banda se acorta, o las zonas se pisan. */
+.stage:has(.zona-foto > .foto) {
+  --fs-hero:80px; --fs-fecha:54px; --foto-h:540px;
+  row-gap:calc(var(--u)*3);
 }

@@ -1,0 +1,18 @@
+{
+  "id": "cita-fuera-de-lugar",
+  "suelo": "negro",
+  "slides": [
+    {
+      "plantilla": "cita",
+      "cita": {
+        "texto": "La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar",
+        "fuente": "Manifiesto — 2023"
+      },
+      "alt": "Fragmento del manifiesto en crema sobre negro: «La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar»."
+    }
+  ],
+  "caption": {
+    "texto": "La obra mejora siempre, de cualquiera de las maneras, si está fuera de lugar.\n\nDel manifiesto, 2023.\n\ncfdl.site",
+    "etiquetas": []
+  }
+}

@@ -50,6 +50,12 @@ sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 from paleta import TONOS, HEX as PALETA_HEX, clave as _clave   # noqa: E402
 
 TONO_DEF = "zafiro"
+
+# EL SUELO es lo que se ve: los tres fondos de cfdl.site. El tono queda como
+# dato del brief (de qué ciclo es la pieza) pero ya no pinta nada: el sitio es
+# negro, blanco, ámbar y zafiro, sin pasteles, e Instagram va igual.
+SUELOS = ("negro", "blanco", "zafiro")
+SUELO_DEF = "negro"
 # Los nombres viejos siguen valiendo para no romper los briefs ya escritos.
 ALIAS = {"pink": "rosa", "citrine": "ámbar", "citrina": "ámbar",
          "naufrago": "náufrago", "ambar": "ámbar"}
@@ -142,59 +148,40 @@ def resolver(v, tabla):
     return v or {}
 
 
-# ── la marca del colectivo, dibujada ───────────────────────────────────────
-# El favicon del sitio es una «C» de tres barras con un punto amarillo. Se
-# redibuja en SVG en lugar de enlazar el PNG: así toma los colores del tema,
-# funciona sobre fondo claro y oscuro, y no pixela a ningún tamaño.
-def svg_marca(alto=44, mono=False):
-    """El logotipo del colectivo, redibujado.
-
-    No es el favicon del sitio (una «C» de barras): es el cuadrado ámbar con
-    «C.F. / D.L.» en negro y un doble filete cuyas esquinas no cierran — el
-    detalle deliberado que hace que la propia marca esté fuera de lugar.
-    Muestreado de assets/logos/cfdl-logo-original.jpeg: el ámbar es #ffb923.
-
-    Se redibuja en SVG en vez de enlazar el JPEG porque así no pixela a ningún
-    tamaño, y porque `mono` permite ponerlo a una sola tinta cuando el cartel
-    no admite un cuadrado de color.
-    """
-    fondo = "none" if mono else PALETA_HEX["ámbar"]
-    tinta = "currentColor" if mono else PALETA_HEX["tinta"]
-    return (
-      f'<svg class="marca" viewBox="0 0 100 100" width="{alto}" height="{alto}" '
-      f'aria-label="C.F.D.L." role="img">'
-      f'<rect width="100" height="100" fill="{fondo}"/>'
-      # Filete exterior con una muesca en el borde superior, cerca de la
-      # esquina izquierda: el trazo no llega a cerrar.
-      f'<path d="M20 5 H95 V95 H5 V5 H11" fill="none" stroke="{tinta}" '
-      f'stroke-width="1.9" stroke-linecap="square"/>'
-      # Filete interior, cerrado, y una pata que se descuelga por la izquierda.
-      f'<rect x="10.5" y="10.5" width="79" height="79" fill="none" '
-      f'stroke="{tinta}" stroke-width="1.9"/>'
-      f'<path d="M7 64 V95" fill="none" stroke="{tinta}" stroke-width="1.9" '
-      f'stroke-linecap="square"/>'
-      f'<text x="51" y="48" text-anchor="middle" fill="{tinta}" '
-      f'font-family="FuturaStd, Helvetica, Arial" font-size="35" '
-      f'letter-spacing="-0.5">C.F.</text>'
-      f'<text x="51" y="84" text-anchor="middle" fill="{tinta}" '
-      f'font-family="FuturaStd, Helvetica, Arial" font-size="35" '
-      f'letter-spacing="-0.5">D.L.</text>'
-      f'</svg>')
+# ── la marca del colectivo ─────────────────────────────────────────────────
+# La espiral de studio/brand, en las versiones trazadas que usa el sitio
+# (docs/assets/logo/): el texto ya es contorno, así que no depende de que la
+# fuente cargue, y todo va en currentColor — el color lo pone el CSS.
+_LOGOS = {}
+def svg_marca(pieza="linea", cls="marca"):
+    """«linea» (espiral + C.F.D.L.) o «nombre» (espiral + el nombre entero)."""
+    if pieza not in _LOGOS:
+        with open(os.path.join(RAIZ, "docs", "assets", "logo", f"cfdl-{pieza}.svg"),
+                  encoding="utf-8") as fh:
+            _LOGOS[pieza] = fh.read().strip()
+    return _LOGOS[pieza].replace("<svg ", f'<svg class="{cls}" ', 1)
 
 
 def marca_cfdl(s):
-    """false | sigla | nombre | logo | logo+sigla | logo+nombre"""
-    v = s.get("marca_cfdl")
+    """La firma del pie. Va siempre, salvo `"marca_cfdl": false`.
+
+    Los valores antiguos (sigla, logo, logo+sigla, logo-mono…) siguen
+    aceptándose y dan todos la «línea»; `nombre` da el nombre desplegado."""
+    v = s.get("marca_cfdl", "linea")
     if not v: return ""
-    v = str(v)
-    mono = "mono" in v
-    logo = svg_marca(s.get("marca_alto", 40), mono) if v.startswith("logo") else ""
-    txt = ""
-    if v.endswith("sigla") or v == "sigla":   txt = "C · F · D · L"
-    elif v.endswith("nombre") or v == "nombre": txt = "Colectivo Fuera de Lugar"
-    elif v in ("logo", "logo-mono"): txt = ""
-    cuerpo = logo + (f'<div class="sigla">{esc(txt)}</div>' if txt else "")
-    return f'<div class="marca-fila">{cuerpo}</div>' if cuerpo else ""
+    # En el pie la marca mide ~50 px: ahí toca la espiral de densidad «pequeno»,
+    # la misma que usa la navegación del sitio. La grande se empasta.
+    pieza = "nombre" if str(v).endswith("nombre") else "linea-pequeno"
+    return f'<div class="marca-fila">{svg_marca(pieza)}</div>'
+
+
+def b_marca_grande(s):
+    """La marca como titular: la «línea» (o el «nombre») a gran tamaño, como en
+    la portada del sitio."""
+    v = s.get("marca_grande")
+    if not v: return ""
+    pieza = "nombre" if v == "nombre" else "linea"
+    return f'<div class="marca-grande">{svg_marca(pieza, "marca")}</div>'
 
 
 # ── bloques ────────────────────────────────────────────────────────────────
@@ -261,13 +248,17 @@ def b_aforo(s):
 
 def _foto(f, extra=""):
     forma = f.get("forma", "banda")
-    trat  = f.get("tratamiento", "bn")
+    # Color natural, como en el sitio. Los duotonos se retiraron: un brief
+    # antiguo que los pida sale en color.
+    trat  = f.get("tratamiento", "color")
+    if trat.startswith("duo"): trat = "color"
     st = []
     if f.get("encuadre"):  st.append(f'--encuadre:{f["encuadre"]}')
     if f.get("contraste"): st.append(f'--foto-contraste:{f["contraste"]}')
     if f.get("brillo"):    st.append(f'--foto-brillo:{f["brillo"]}')
     grano  = " grano" if f.get("grano") else ""
     sangre = " sangre" if forma in ("banda", "media", "alta") else ""
+    if f.get("ajuste") == "entera": extra += " entera"
     return (f'<div class="foto f-{forma} t-{trat}{grano}{sangre}{extra}" '
             f'style="{";".join(st)}"><img src="{esc(ruta(f["src"]))}" alt=""></div>')
 
@@ -391,7 +382,8 @@ def receta(s, d, n, total):
         inf = b_meta(s, lugares) + b_aforo(s) + b_logos(s, "logos-pie") + b_pie(s, tag, n, total)
 
     elif p == "recordatorio":
-        med = b_titular(s, "display") + b_subtitular(s) + b_hora(s)
+        med = (b_marca_grande(s) + b_antetitulo(s) + b_titular(s, "display")
+               + b_subtitular(s) + b_fecha(s) + b_hora(s) + b_bio(s))
         inf = b_meta(s, lugares) + b_aforo(s) + b_pie(s, tag, n, total)
 
     elif p == "cita":
@@ -403,7 +395,8 @@ def receta(s, d, n, total):
     elif p == "portada":
         sup = b_marca_lugar(s) + b_strapline(s, ciclos)
         med = ""
-        inf = (b_antetitulo(s) + b_titular(s) + b_subtitular(s) + b_fecha(s)
+        inf = (b_marca_grande(s) + b_antetitulo(s) + b_titular(s)
+               + b_subtitular(s) + b_fecha(s) + b_bio(s)
                + b_hora(s) + b_meta(s, lugares) + b_logos(s, "logos-pie")
                + b_pie(s, tag, n, total))
         foto = ""   # va al fondo, no a su fila
@@ -494,16 +487,7 @@ PAGE = """<!doctype html>
 <link rel="stylesheet" href="_paleta.css">
 <link rel="stylesheet" href="_shared.css">
 </head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="duo" color-interpolation-filters="sRGB">
-<feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0
- 0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
-<feComponentTransfer>
-<feFuncR type="table" tableValues="{dr} {lr}"/>
-<feFuncG type="table" tableValues="{dg} {lg}"/>
-<feFuncB type="table" tableValues="{db} {lb}"/>
-</feComponentTransfer></filter></defs></svg>
-<div class="stage tono-{tono} sup-{sup} v-{var} {extra} fitcheck">
+<div class="stage tono-{tono} suelo-{suelo} sup-{sup} v-{var} {extra} fitcheck">
 {fondo}
 <div class="zona-sup">{z1}</div>
 <div class="zona-med">{z2}</div>
@@ -564,6 +548,7 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
                 velo = s.get("velo") or ("v-ambos" if z1.strip() else "")
                 fondo = _foto(f2) + f'<div class="velo {velo}"></div>'
                 extra.append("con-sangre")
+                if fs.get("ajuste") == "entera": extra.append("con-entera")
             elif fs and fs.get("forma") == "sangre":
                 fondo = zf + f'<div class="velo {s.get("velo","")}"></div>'
                 zf = ""
@@ -572,13 +557,14 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
             if s.get("recto"): extra.append("recto")
             if debug: extra.append("debug")
 
-            dk = hex01(TONOS[th]["color"])
-            lt = hex01(PALETA_HEX["papel"])
+            suelo = s.get("suelo") or brief.get("suelo") or d.get("suelo", SUELO_DEF)
+            if suelo not in SUELOS:
+                raise SystemExit(f"{pid}: suelo desconocido «{suelo}» "
+                                 f"(hay {', '.join(SUELOS)})")
             page = PAGE.format(
                 id=esc(pid), n=i, fmt=fmt, tono=_clave(th),
                 sup=s.get("superficie", "claro"), var=s.get("variante", "centro"),
-                extra=" ".join(extra), fondo=fondo,
-                dr=dk[0], dg=dk[1], db=dk[2], lr=lt[0], lg=lt[1], lb=lt[2],
+                suelo=suelo, extra=" ".join(extra), fondo=fondo,
                 z1=z1, z2=z2, zf=zf, z3=z3, canario=CANARIO)
             # Una carpeta por publicación: al publicar quieres las imágenes y
             # su texto juntos, no repartidos por tipo de archivo.

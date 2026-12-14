@@ -1,0 +1,32 @@
+{
+  "id": "2026-11-27-magistral-ana-alvarez-guillen",
+  "suelo": "negro",
+  "evento_ref": "2026-11-27",
+  "slides": [
+    {
+      "plantilla": "evento",
+      "ciclo": "la-magistral",
+      "titular": [
+        "Ana Álvarez",
+        "Guillén"
+      ],
+      "subtitular": "Herbarios transcorpóreos y anhelo de metamorfosis en la ficción de Mercè Rodoreda",
+      "tipo": "Conferencia",
+      "fecha": {
+        "dia_semana": "viernes",
+        "texto": "27 de noviembre",
+        "anio": "2026"
+      },
+      "hora": {
+        "texto": "19:30"
+      },
+      "lugar": "perecquiana",
+      "aforo": "Entrada libre hasta completar aforo",
+      "alt": "Cartel tipográfico en crema sobre negro: Ana Álvarez Guillén, viernes 27 de noviembre de 2026, 19:30, Librería La Perecquiana."
+    }
+  ],
+  "caption": {
+    "texto": "«Darrera de la carn dintre de la carn les flors sóc jo». Ana Álvarez Guillén se acerca a la narrativa breve de Mercè Rodoreda: lo fantástico, el mundo material y natural, la exploración lírica de la dualidad.\n\nConferencia — Librería La Perecquiana, Valladolid\nViernes 27 de noviembre, 19:30\nEntrada libre hasta completar aforo\n\ncfdl.site",
+    "etiquetas": []
+  }
+}

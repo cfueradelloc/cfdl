@@ -30,29 +30,28 @@ printed-poster inventory is illegible there.
 margins are large because Instagram's own UI covers the top and bottom. `cuadrado` when it
 also goes elsewhere. `"formatos": ["feed","historia"]` renders the same brief in several.
 
-**Tono.** One palette, five tonos — the ground is always `papel`; what changes is whose
-the band is. `ámbar` and `zafiro` belong to the collective; `rosa`, `moho` and `náufrago`
-are the three cycles (En voz alta, Noches íntimas, La Magistral). Pick the cycle's tono
-when the piece belongs to a cycle, `zafiro` otherwise. The old `theme` key and the names
-`pink`/`citrine` still resolve, to `rosa` and `ámbar`. Tokens are generated from
-`studio/palette/` — never hand-write a hex into a brief.
+**Look.** The posts look like cfdl.site. `"suelo"` picks the ground — `negro` (default),
+`blanco` or `zafiro` — per post or per slide; text is cream on dark, black and sapphire on
+white; amber is only the mark and a tiny accent, never on sapphire. No pastels, no duotone,
+no italics. In a carousel, vary the ground between slides instead of adding colour.
 
 **Photo.** `docs/gallery/*.jpg` is already published and safe — reference it as
 `docs/gallery/<file>.jpg` (paths are resolved from the repo root). Author portraits are in
 Google Drive (`Eventos/<ciclo>/<autor>/`): copy them into
 `studio/instagram/assets/retratos/` (a link into Drive, never in git) and check the
 collective may publish them. A
-type-only slide always beats a bad crop. Most gallery photos are landscape, so leave
+type-only slide always beats a bad crop. Photos stay in natural colour. A `portada` puts
+the photo full-bleed under a black veil: use it as-is for portrait photos, and add
+`"ajuste": "entera"` for landscape photos with people, so the whole frame shows. Most gallery photos are landscape, so leave
 `foto.forma` on its `banda` default rather than cropping a portrait out of a landscape.
 The collective's photo rules apply here too (see "Photo curation" in `CLAUDE.md` and
 `studio/gallery/README.md`): **never crop through a head**, no near-duplicate shots in one
 carousel, and use the treated copies in `docs/gallery/` — never re-treat them.
 
-**Logos.** `marca_cfdl` redraws the collective's own mark in SVG — the amber square with
-"C.F. / D.L." and the double rule whose corners deliberately don't meet. `logo` for the
-colour version, `logo-mono` for one ink, `logo+sigla` to pair it with the lettering. Other
-people's logos go in `assets/logos/` and default to flat ink — see that folder's README.
-Don't switch them to `color` unless someone actually requires it.
+**Logos.** The collective's spiral mark is drawn in every footer automatically
+(`"marca_cfdl": false` removes it); `"marca_grande": "linea"` sets it large as the headline
+of a `portada` or `recordatorio`. Other people's logos go in `assets/logos/` and default to
+flat ink — see that folder's README. Don't switch them to `color` unless someone requires it.
 
 **Book covers.** `portadas` draws a row of covers; the files live in `assets/portadas/`.
 Two or three at most — they count against the slide's block cap.

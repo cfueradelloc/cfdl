@@ -32,11 +32,10 @@ Un brief mínimo y lo que produce:
 ```json
 {
   "id": "2025-12-12-angela-mallen",
-  "tono": "rosa",
+  "suelo": "negro",
   "slides": [{
     "plantilla": "evento",
     "ciclo": "en-voz-alta",
-    "marca_cfdl": "logo+sigla",
     "titular": ["Ángela", "Mallén"],
     "tipo": "Lectura",
     "fecha": { "dia_semana": "viernes", "texto": "12 de diciembre", "anio": "2025" },
@@ -66,7 +65,6 @@ open out/index.html
 
 | bandera | qué hace |
 |---|---|
-| `--ambar` `--zafiro` `--rosa` `--moho` `--naufrago` | fuerza el tono en toda la tirada (siguen valiendo `--pink` → rosa y `--citrine` → ámbar) |
 | `--formato feed\|cuadrado\|historia` | fuerza la proporción en toda la tirada |
 | `--ejemplos` | construye también `ejemplos/`, un brief por plantilla |
 | `--solo <texto>` | sólo los briefs cuyo nombre contenga ese texto |
@@ -113,15 +111,27 @@ QR— es un inventario de A3 que se lee a un brazo de distancia. En el feed esa 
 a ~430 pt: meter los trece bloques deja el cuerpo de texto a ~8 px reales. El carrusel es
 la válvula de escape, y el linter la obliga.
 
+## El aspecto: el de cfdl.site
+
+Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
+
+- **Tres suelos** — `"suelo": "negro"` (por defecto), `"blanco"` o `"zafiro"`, por
+  publicación o por lámina. Sin papel, sin grises, sin pasteles.
+- **Una tinta** — crema sobre lo oscuro, con lo secundario al 66 %; sobre blanco, negro y
+  zafiro. El ámbar es sólo la marca y un acento mínimo, y nunca va sobre zafiro.
+- **Fotos en color natural.** A sangre llevan un velo negro para que el texto se lea.
+  Con `"ajuste": "entera"` la foto va a lo ancho en su proporción, sin recorte: es lo que
+  toca con las apaisadas con gente, que a sangre perderían los lados y alguna cabeza.
+- **Tipografía** — Minion redonda en titulares (sin cursiva: sólo hay Regular y la
+  cursiva sería falsa), Futura en versales para las etiquetas.
+- `tono` sigue aceptándose en los briefs antiguos, pero ya no pinta nada.
+
 ## Logotipos
 
-Dos cosas distintas:
-
-- **La marca del colectivo** se redibuja en SVG desde `build_posts.py` (`marca_cfdl`): el
-  cuadrado ámbar con «C.F. / D.L.» y el doble filete cuyas esquinas no cierran — la marca
-  ya es, ella misma, algo fuera de lugar. No es el favicon del sitio, que es otra cosa.
-  `logo` la dibuja en color; `logo-mono` a una sola tinta, para cuando el cartel no admite
-  un cuadrado de color. El original está en `assets/logos/cfdl-logo-original.jpeg`.
+- **La marca del colectivo** es la espiral de `studio/brand`, en las versiones trazadas
+  de `docs/assets/logo/`. Va en el pie de cada lámina (la «línea» de densidad `pequeno`)
+  salvo `"marca_cfdl": false`. `"marca_grande": "linea"` la pone como titular, a gran
+  tamaño, en `portada` y `recordatorio`.
 - **Los logos ajenos** (lugar, colaboradores, quien financia) son archivos que se dejan a
   mano en `assets/logos/` y por defecto se pasan a **tinta plana**. Ver
   `assets/logos/README.md`.
@@ -146,23 +156,8 @@ Dos cosas distintas:
   rejilla de perfil recorta 34 px por lado y el desplazamiento debe seguir entero en la
   miniatura.
 - **El acento es puntuación** —un separador, el año, la lámina activa— nunca un campo.
-- **Ya no hay dos temas: hay una paleta y cinco tonos.** Había `pink` —la identidad
-  publicada en la web— y `citrine` —el ámbar del manifiesto—, cada uno con su propio
-  suelo, y eso hacía que dos piezas del mismo colectivo parecieran de dos proyectos.
-  Ahora el suelo es siempre el papel y lo que cambia es **de quién es la banda**:
-  `ámbar` y `zafiro` son del colectivo; `rosa`, `moho` y `náufrago` son los tres ciclos.
-  Los nombres viejos siguen valiendo — `pink` resuelve a `rosa` y `citrine` a `ámbar`.
-- **Los tokens los genera `studio/palette/`**, no se escriben aquí:
-  `cd ../palette && python3 paleta.py --css > ../instagram/src/_paleta.css`. Antes vivían
-  en `_shared.css` **y** en un `THEMES` de `build_posts.py`: dos copias de lo mismo
-  esperando a divergir. El secundario y el filete de cada banda no se eligen a ojo — se
-  derivan del propio tono buscando el desplazamiento de claridad más pequeño que alcanza
-  4,5:1.
-- **El antetítulo lleva el color de su tono.** Es la línea que nombra el ciclo, así que
-  ponerla en el color del ciclo es lo único que hace falta para distinguirlos de un
-  vistazo. Sin eso, una pieza clara no enseñaba su tono por ninguna parte: medido sobre
-  el render, `náufrago` aparecía en el **0,0 %** de los píxeles y el cartel de La
-  Magistral era indistinguible del de En voz alta.
+- **Los colores salen de `studio/palette/`** (`src/_paleta.css`, generado con
+  `python3 paleta.py --css`). `_shared.css` sólo los nombra: ningún hexadecimal a mano.
 - **El fallback de las tipografías es `monospace` a propósito.** Si Chrome no carga los OTF,
   todo sale en Courier y el fallo es imposible de pasar por alto. Un fallback «Georgia,
   serif» daría un cartel creíble pero fuera de marca, que es peor.
@@ -172,10 +167,6 @@ Dos cosas distintas:
 
 ## Límites conocidos
 
-- **El tratamiento de foto es CSS, no ImageMagick.** `brand-content` prescribe `-normalize`,
-  que es adaptativo por imagen; `contrast()` es un multiplicador fijo y no puede serlo. Una
-  foto plana sale plana: ajústala a ojo con `foto.contraste` y `foto.brillo` contra la hoja
-  de contactos. A cambio, cero dependencias.
 - **Las fotos de `docs/gallery/` son casi todas apaisadas** (1600 px de ancho; hay unas
   pocas verticales). Por eso `foto.forma` es `banda` por defecto (1080×608, sin recorte
   en las 16:9): un recorte vertical tira medio encuadre y suele cortar cabezas.

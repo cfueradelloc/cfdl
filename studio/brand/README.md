@@ -5,8 +5,8 @@ versiones separándose con el tiempo.
 
 > **Es la identidad del sitio.** `cfdl.site` lleva el favicon y las firmas
 > «línea» y «nombre» que salen de aquí (trazadas en `docs/assets/logo/`). Las
-> camisetas no llevan logotipo, y el módulo de Instagram todavía redibuja el
-> anterior.
+> camisetas no llevan logotipo; el módulo de Instagram usa esas mismas firmas
+> trazadas.
 
 ## La idea
 

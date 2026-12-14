@@ -1,0 +1,57 @@
+{
+  "id": "presentacion-colectivo",
+  "suelo": "negro",
+  "slides": [
+    {
+      "plantilla": "portada",
+      "foto": {
+        "src": "docs/assets/images/portada.jpg",
+        "encuadre": "62% 50%"
+      },
+      "marca_grande": "linea",
+      "marca_cfdl": false,
+      "antetitulo": "Colectivo Fuera de Lugar · Col·lectiu Fora de Lloc",
+      "alt": "Una mano sostiene el manifiesto impreso en papel ámbar, plegado en acordeón; encima, la marca del colectivo: la espiral y las siglas C.F.D.L."
+    },
+    {
+      "plantilla": "cita",
+      "suelo": "zafiro",
+      "cita": {
+        "texto": "Reivindicamos el exilio y el destierro, la creación como una solicitud de asilo",
+        "fuente": "Manifiesto — 2023"
+      },
+      "alt": "Fragmento del manifiesto en crema sobre zafiro: «Reivindicamos el exilio y el destierro, la creación como una solicitud de asilo»."
+    },
+    {
+      "plantilla": "datos",
+      "suelo": "blanco",
+      "antetitulo": "Los ciclos",
+      "titular": [
+        "El camino se hace",
+        "en compañía"
+      ],
+      "datos": [
+        {
+          "En voz alta": "el autor ante sus textos"
+        },
+        {
+          "14.4": "un club de lectura entre dos orillas"
+        },
+        {
+          "La Magistral": "la literatura y otros saberes"
+        }
+      ],
+      "alt": "Los tres ciclos del colectivo, en negro sobre blanco: En voz alta, 14.4 y La Magistral."
+    },
+    {
+      "plantilla": "recordatorio",
+      "titular": "cfdl.site",
+      "subtitular": "Manifiesto, eventos y galería",
+      "alt": "La dirección del sitio, cfdl.site, en crema sobre negro."
+    }
+  ],
+  "caption": {
+    "texto": "Escogemos un mundo de ciudades recordadas, siempre en construcción, en terrenos donde no deberían estar. Somos un colectivo: lecturas, recitales, proyecciones, conferencias. Creamos donde no alcanza ninguna raíz.\n\nEl manifiesto, los eventos y la galería — cfdl.site",
+    "etiquetas": []
+  }
+}

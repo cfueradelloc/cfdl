@@ -1,0 +1,61 @@
+{
+  "id": "2026-10-14-magistral-maria-tinaut-resumen",
+  "suelo": "negro",
+  "evento_ref": "2026-10-14",
+  "slides": [
+    {
+      "plantilla": "portada",
+      "ciclo": "la-magistral",
+      "foto": {
+        "src": "docs/gallery/magistral-tinaut-1.jpg",
+        "encuadre": "50% 30%"
+      },
+      "titular": [
+        "María",
+        "Tinaut"
+      ],
+      "fecha": {
+        "texto": "14 de octubre",
+        "anio": "2026"
+      },
+      "alt": "María Tinaut ante las estanterías de La Perecquiana, con el manifiesto amarillo del colectivo desplegado entre las manos."
+    },
+    {
+      "plantilla": "pieza",
+      "antetitulo": "La Magistral — la conferencia",
+      "titular": [
+        "Representación",
+        "y visibilidad butch",
+        "en artes visuales"
+      ],
+      "bio": "Cartografías y genealogías de la identidad butch o marimacho, trazadas a través de obras de épocas, estilos y orígenes diversos.",
+      "alt": "Texto en crema sobre negro: «Representación y visibilidad butch en artes visuales», el título de la conferencia."
+    },
+    {
+      "plantilla": "portada",
+      "foto": {
+        "src": "docs/gallery/magistral-tinaut-2.jpg",
+        "ajuste": "entera"
+      },
+      "antetitulo": "La charla",
+      "tipo": "Conferencia",
+      "lugar": "perecquiana",
+      "alt": "La artista habla sentada entre estanterías, junto al proyector y una pila de libros."
+    },
+    {
+      "plantilla": "portada",
+      "foto": {
+        "src": "docs/gallery/magistral-tinaut-3.jpg",
+        "ajuste": "entera"
+      },
+      "antetitulo": "La sala",
+      "tipo": "Conferencia",
+      "lugar": "perecquiana",
+      "alt": "El público escucha sentado en la librería, entre estanterías y un espejo dorado."
+    }
+  ],
+  "caption": {
+    "texto": "María Tinaut traza cartografías y genealogías de la identidad butch a través de obras de épocas, estilos y orígenes diversos. La Magistral vuelve tras la primavera: la literatura, de nuevo, ante otros saberes.\n\nConferencia — Librería La Perecquiana, Valladolid\nMiércoles 14 de octubre de 2026\n\ncfdl.site",
+    "etiquetas": []
+  }
+}
