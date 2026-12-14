@@ -571,3 +571,6 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .stage.e-cartel .c-bajo .datos .fila { border-top:1px solid var(--c-rule);
                                        padding:22px 0; margin:0; align-items:baseline; }
 .stage.e-cartel .c-bajo .datos .v { font-size:44px; line-height:1.1; }
+
+/* sobre blanco la foto en un color es blanco y negro: la crema amarillea */
+.stage.suelo-blanco .c-foto { background:white; }

@@ -123,8 +123,10 @@ Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
   a la izquierda (el ciclo o el `antetitulo`), dato a la derecha (la fecha en `portada`,
   o lo que diga `"cabecera"`)—; en medio, el contenido; abajo, la marca y la paginación.
   Todo el texto comparte el mismo margen izquierdo.
-- **El cartel** (`"estilo": "cartel"`, en la publicación o en la lámina). Segundo estilo,
-  sobre los mismos briefs: el nombre ocupa media lámina, la fecha se escribe en cifras
+- **El cartel** es el estilo por defecto (`"estilo": "cartel"` en `defaults.json`;
+  `"estilo": "hoja"` en una publicación o lámina vuelve a la hoja enmarcada). Cubre
+  `evento`, `recordatorio`, `portada`, `cita`, `pieza`, `datos` y `ciclo`; las demás
+  plantillas (`resumen`, `programa`, `retrato`, `numero`) siguen en hoja. En el cartel el nombre ocupa media lámina, la fecha se escribe en cifras
   («27.11») en el color de acento, lo secundario se apoya en el pie y el vacío no se
   reparte. Las fotos salen en un solo color, crema y negro (`"tratamiento": "color"` las
   deja como son); `"zoom"` y `"encuadre"` las acercan dentro de su marco — sólo para
