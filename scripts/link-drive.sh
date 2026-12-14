@@ -27,6 +27,7 @@ PATHS=(
   studio/instagram/assets/portadas
   studio/brand/bocetos
   studio/brand/png
+  studio/gallery/originales
 )
 
 [ -d "$DRIVE_GITHUB" ] || { echo "No encuentro la carpeta de Drive: $DRIVE_GITHUB" >&2; exit 1; }

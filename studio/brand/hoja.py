@@ -223,19 +223,18 @@ footer p{margin:0 0 8px}
   <div class="et">Colectivo Fuera de Lugar · Col·lectiu Fora de Lloc</div>
   <h1>La marca</h1>
   <p class="baj">La espiral del manifiesto impreso: el texto vive en el margen y
-  el centro queda vacío. Propuesta — el sitio y lo impreso siguen con el
-  logotipo anterior.</p>
+  el centro queda vacío.</p>
 </header>
 
 {cuerpo}
 
 <footer>
   <p>Cómo se llegó hasta aquí, por si hace falta entrar:</p>
-  <p><a href="firma.html">construcción de la firma</a> ·
-     <a href="ajuste.html">barrido de ajustes</a> ·
-     <a href="explorador.html">explorador de variantes</a> ·
-     <a href="analisis.html">medidas del dibujo</a> ·
-     <a href="rondas.html">rondas descartadas</a></p>
+  <p><a href="bocetos/firma.html">construcción de la firma</a> ·
+     <a href="bocetos/ajuste.html">barrido de ajustes</a> ·
+     <a href="bocetos/explorador.html">explorador de variantes</a> ·
+     <a href="bocetos/analisis.html">medidas del dibujo</a> ·
+     <a href="bocetos/rondas.html">rondas descartadas</a></p>
 </footer>
 
 </div></body></html>

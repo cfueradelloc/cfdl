@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """C.F.D.L. — la geometría de la espiral. Núcleo compartido.
 
-Lo usan marca.py (produce la marca), explorador.py (barre parámetros) y
-analisis.py (mide). Una sola definición: si la espiral cambia, cambia en un
+Lo usan marca.py (produce la marca), bocetos/explorador.py (barre parámetros) y
+bocetos/analisis.py (mide). Una sola definición: si la espiral cambia, cambia en un
 sitio.
 
 RETÍCULA MODULAR. Grosor y hueco se expresan en módulos enteros; la caja tiene

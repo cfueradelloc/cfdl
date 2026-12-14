@@ -18,3 +18,7 @@ studio/instagram/assets/retratos
 studio/instagram/assets/portadas
 studio/brand/bocetos
 studio/brand/png
+studio/gallery/originales
+
+# HTML generado de las camisetas (build_designs.py lo rehace; el CSS sí se versiona)
+studio/tshirts/src/*.html
