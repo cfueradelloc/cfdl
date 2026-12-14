@@ -32,7 +32,7 @@ Un brief mínimo y lo que produce:
 ```json
 {
   "id": "2025-12-12-angela-mallen",
-  "suelo": "negro",
+  "suelo": "blanco",
   "slides": [{
     "plantilla": "evento",
     "ciclo": "en-voz-alta",
@@ -115,7 +115,7 @@ la válvula de escape, y el linter la obliga.
 
 Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
 
-- **Tres suelos** — `"suelo": "negro"` (por defecto), `"blanco"` o `"zafiro"`, por
+- **Tres suelos** — `"suelo": "blanco"` (por defecto), `"zafiro"` o `"negro"`, por
   publicación o por lámina. Sin papel, sin grises, sin pasteles.
 - **Una tinta** — crema sobre lo oscuro, con lo secundario al 66 %; sobre blanco, negro y
   zafiro. El ámbar es sólo la marca y un acento mínimo, y nunca va sobre zafiro.
@@ -151,10 +151,8 @@ Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
 
 - **Un carrusel no es otro formato.** Son N imágenes del mismo tamaño. Una sola vía de código.
 - **La fecha es la carga útil**, no una etiqueta: va en serif de display, no en sans versaleada.
-- **Un solo desplazamiento por cartel.** La fecha se sale de la retícula (`--desplazo`). El
-  colectivo se llama Fuera de Lugar; el cartel lo hace en vez de decirlo. Tope 50 px: la
-  rejilla de perfil recorta 34 px por lado y el desplazamiento debe seguir entero en la
-  miniatura.
+- **Todo al mismo margen.** La fecha va alineada con el resto del texto. Hubo un
+  desplazamiento fuera de la retícula y se retiró: se leía como un error.
 - **El acento es puntuación** —un separador, el año, la lámina activa— nunca un campo.
 - **Los colores salen de `studio/palette/`** (`src/_paleta.css`, generado con
   `python3 paleta.py --css`). `_shared.css` sólo los nombra: ningún hexadecimal a mano.

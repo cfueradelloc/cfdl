@@ -2,7 +2,7 @@
   "_": "Brief de referencia: todas las claves posibles, anotadas. Los ficheros que empiezan por _ no se construyen. Dentro de una lámina, `plantilla` es la única clave obligatoria; el resto son bloques que se dibujan si están y desaparecen si no. Ejemplos ejecutables de cada plantilla: ../ejemplos/",
 
   "id": "AAAA-MM-DD-slug",
-  "suelo": "negro (por defecto) | blanco | zafiro — el fondo, como en cfdl.site; también vale por lámina",
+  "suelo": "blanco (por defecto) | zafiro | negro — el fondo, como en cfdl.site; también vale por lámina",
   "formato": "feed (1080×1350) | cuadrado (1080×1080) | historia (1080×1920)",
   "formatos": ["feed", "cuadrado", "historia"],
   "evento_ref": "AAAA-MM-DD — entrada de calendario-eventos.md contra la que contrastar",
@@ -14,8 +14,7 @@
       "suelo": "opcional, pisa el del post",
       "formato": "opcional, pisa el del post",
       "variante": "centro (por defecto) | alta | baja — dónde se apoya el bloque de texto",
-      "alinear": "izq (por defecto) | der — al alinear a la derecha, el desplazamiento de la fecha se invierte",
-      "recto": "true para desactivar el desplazamiento de la fecha en esta lámina",
+      "alinear": "izq (por defecto) | der",
 
       "marca_cfdl": "false para quitar la espiral del pie (va por defecto) | nombre — el nombre desplegado",
       "marca_grande": "linea | nombre — la marca a gran tamaño, como titular (portada, recordatorio)",

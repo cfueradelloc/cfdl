@@ -51,10 +51,9 @@
   --fs-fecha:    66px;  --lh-fecha:   1.05;
   --fs-hora:     28px;  --track-hora: 0.16em;
 
-  /* «Fuera de lugar», literal: un solo elemento por cartel se sale de la
-     retícula. Tope 50px — la rejilla de perfil recorta 34px por lado, así que
-     hasta 84−34 el desplazamiento sigue entero en la miniatura. */
-  --desplazo: 44px;
+  /* La fecha va alineada con el resto del texto, al mismo margen. Hubo un
+     desplazamiento fuera de la retícula y se retiró: se leía como un error. */
+  --desplazo: 0px;
 
   /* Agenda del ciclo: escala propia. Heredaba --fs-fecha (56px, la fecha-carga)
      y desbordaba su columna hasta pisar los nombres. */
@@ -108,16 +107,17 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
    oscuro la letra es crema y lo secundario la misma crema al 66 %; sobre blanco,
    negro y zafiro. El ámbar es sólo la marca y un acento mínimo, y nunca pisa
    el zafiro: juntos y a plena tinta se pelean. */
-.stage, .stage.suelo-negro {
-  --bg:var(--tinta); --text:var(--cera);
-  --c-muted:color-mix(in srgb, var(--cera) 66%, transparent);
-  --c-rule:color-mix(in srgb, var(--cera) 28%, transparent);
-  --accent:var(--ambar); --c-marca:var(--ambar); --velo-col:var(--tinta);
-}
-.stage.suelo-blanco {
+.stage { --velo-col:var(--tinta); }
+.stage, .stage.suelo-blanco {
   --bg:white; --text:var(--tinta);
   --c-muted:var(--zafiro); --c-rule:var(--tinta);
   --accent:var(--zafiro); --c-marca:var(--tinta);
+}
+.stage.suelo-negro {
+  --bg:var(--tinta); --text:var(--cera);
+  --c-muted:color-mix(in srgb, var(--cera) 66%, transparent);
+  --c-rule:color-mix(in srgb, var(--cera) 28%, transparent);
+  --accent:var(--ambar); --c-marca:var(--ambar);
 }
 .stage.suelo-zafiro {
   --bg:var(--zafiro); --text:var(--cera);
@@ -315,9 +315,9 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .velo {
   position:absolute; inset:0; z-index:1; pointer-events:none;
   background:linear-gradient(to top,
-    var(--velo-col) 0%,
-    color-mix(in srgb, var(--velo-col) 72%, transparent) 34%,
-    color-mix(in srgb, var(--velo-col) 12%, transparent) 62%,
+    color-mix(in srgb, var(--velo-col) 86%, transparent) 0%,
+    color-mix(in srgb, var(--velo-col) 60%, transparent) 26%,
+    transparent 50%,
     transparent 100%);
 }
 .velo.v-pleno { background:color-mix(in srgb, var(--velo-col) 62%, transparent); }
@@ -325,12 +325,12 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
     var(--velo-col) 0%, color-mix(in srgb,var(--velo-col) 30%,transparent) 45%,
     transparent 100%); }
 .velo.v-ambos { background:linear-gradient(to bottom,
-    color-mix(in srgb,var(--velo-col) 88%,transparent) 0%,
-    color-mix(in srgb,var(--velo-col) 70%,transparent) 12%,
-    color-mix(in srgb,var(--velo-col) 10%,transparent) 30%,
-    color-mix(in srgb,var(--velo-col) 10%,transparent) 48%,
-    color-mix(in srgb,var(--velo-col) 80%,transparent) 76%,
-    var(--velo-col) 100%); }
+    color-mix(in srgb,var(--velo-col) 78%,transparent) 0%,
+    color-mix(in srgb,var(--velo-col) 55%,transparent) 11%,
+    transparent 26%,
+    transparent 44%,
+    color-mix(in srgb,var(--velo-col) 66%,transparent) 70%,
+    color-mix(in srgb,var(--velo-col) 86%,transparent) 100%); }
 /* La foto entera: a lo ancho, en su proporción, arriba; el texto va debajo,
    sobre el negro. Para las apaisadas con gente — a sangre perderían los lados
    y con ellos alguna cabeza. */
@@ -340,7 +340,13 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .foto.f-sangre.entera img { width:auto; height:auto; max-width:100%; max-height:100%;
                             object-fit:contain; }
 .stage.con-entera .velo { display:none; }
-.stage.con-entera { --c-marca:var(--ambar); }
+/* La foto entera sobre blanco: el marco es el suelo, no el velo. */
+.stage.con-entera.suelo-blanco {
+  --bg:white; --text:var(--tinta);
+  --c-muted:var(--zafiro); --c-rule:var(--tinta);
+  --accent:var(--zafiro); --c-marca:var(--tinta);
+}
+.stage.con-entera.suelo-zafiro { --bg:var(--zafiro); --accent:var(--cera); --c-marca:var(--cera); }
 
 /* Dos columnas: foto a un lado, texto al otro. */
 .par { display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--gutter)*1.6);
@@ -445,7 +451,6 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
   --fs-display:132px; --fs-hero:108px; --fs-sub:46px;
   --fs-fecha:64px;   --fs-body:32px;  --fs-numero:380px;
   --foto-h:760px;    --par-alto:700px; --rej-alto:330px;
-  --desplazo:52px;
 }
 :root.f-historia .foto.f-media { height:980px; }
 :root.f-historia .foto.f-alta  { height:1200px; }

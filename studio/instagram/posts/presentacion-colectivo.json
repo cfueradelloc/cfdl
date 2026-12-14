@@ -1,6 +1,6 @@
 {
   "id": "presentacion-colectivo",
-  "suelo": "negro",
+  "suelo": "blanco",
   "slides": [
     {
       "plantilla": "portada",
@@ -47,7 +47,7 @@
       "plantilla": "recordatorio",
       "titular": "cfdl.site",
       "subtitular": "Manifiesto, eventos y galería",
-      "alt": "La dirección del sitio, cfdl.site, en crema sobre negro."
+      "alt": "La dirección del sitio, cfdl.site, en negro sobre blanco."
     }
   ],
   "caption": {

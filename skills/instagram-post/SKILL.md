@@ -30,9 +30,9 @@ printed-poster inventory is illegible there.
 margins are large because Instagram's own UI covers the top and bottom. `cuadrado` when it
 also goes elsewhere. `"formatos": ["feed","historia"]` renders the same brief in several.
 
-**Look.** The posts look like cfdl.site. `"suelo"` picks the ground — `negro` (default),
-`blanco` or `zafiro` — per post or per slide; text is cream on dark, black and sapphire on
-white; amber is only the mark and a tiny accent, never on sapphire. No pastels, no duotone,
+**Look.** The posts look like cfdl.site. `"suelo"` picks the ground — `blanco` (default),
+`zafiro` or `negro` — per post or per slide; keep posts light: black only now and then. Text is black and sapphire on
+white, cream on dark; every text block shares one left edge (the date too); amber is only the mark and a tiny accent, never on sapphire. No pastels, no duotone,
 no italics. In a carousel, vary the ground between slides instead of adding colour.
 
 **Photo.** `docs/gallery/*.jpg` is already published and safe — reference it as

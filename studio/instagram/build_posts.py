@@ -55,7 +55,7 @@ TONO_DEF = "zafiro"
 # dato del brief (de qué ciclo es la pieza) pero ya no pinta nada: el sitio es
 # negro, blanco, ámbar y zafiro, sin pasteles, e Instagram va igual.
 SUELOS = ("negro", "blanco", "zafiro")
-SUELO_DEF = "negro"
+SUELO_DEF = "blanco"
 # Los nombres viejos siguen valiendo para no romper los briefs ya escritos.
 ALIAS = {"pink": "rosa", "citrine": "ámbar", "citrina": "ámbar",
          "naufrago": "náufrago", "ambar": "ámbar"}
