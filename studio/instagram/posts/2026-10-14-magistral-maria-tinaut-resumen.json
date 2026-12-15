@@ -7,8 +7,7 @@
       "plantilla": "portada",
       "foto": {
         "src": "docs/gallery/magistral-tinaut-1.jpg",
-        "zoom": 1.2,
-        "encuadre": "50% 100%"
+        "forma": "sangre"
       },
       "titular": "María Tinaut",
       "fecha": {

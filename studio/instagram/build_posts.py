@@ -845,7 +845,8 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
                 pass
             elif fs and fs.get("forma") == "sangre" and estilo == "cartel":
                 # en cartel la foto de fondo va en un solo color, como las demás
-                fondo = (_foto({"tratamiento": "bn", **fs})
+                # (un brief antiguo que pida duotono sale también en un color)
+                fondo = (_foto({**fs, "tratamiento": "color" if fs.get("tratamiento") == "color" else "bn"})
                          + f'<div class="velo {_velo_c(s)}"></div>')
                 extra += ["con-sangre", "c-sangre"]
             elif fs and fs.get("forma") == "sangre":
