@@ -614,3 +614,8 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .c-sobre > .c-bajo { margin-top:26px; }
 .c-cifra.media { font-size:150px; margin:0 0 18px -6px; padding:0; }
 .stage.c-sangre .c-cab .der { color:var(--text); }
+.stage.c-sangre .velo.v-lleno { background:linear-gradient(to bottom,
+    color-mix(in srgb, var(--tinta) 86%, transparent) 0%,
+    color-mix(in srgb, var(--tinta) 58%, transparent) 16%,
+    color-mix(in srgb, var(--tinta) 72%, transparent) 55%,
+    color-mix(in srgb, var(--tinta) 92%, transparent) 100%); }

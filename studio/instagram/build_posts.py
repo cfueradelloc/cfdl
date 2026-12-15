@@ -732,6 +732,18 @@ def receta_cartel(s, d, n, total):
     return sup, med, foto, inf
 
 
+def _velo_c(s):
+    """El velo de una lámina a sangre. Las plantillas de mucho texto (anuncio
+    con cifra, ciclo, programa, datos, número) oscurecen la foto entera; las
+    demás, sólo la franja donde va la letra. `"velo"` en la foto lo fuerza."""
+    f = s["foto"]
+    if f.get("velo"): return "v-" + f["velo"]
+    if f.get("texto") == "arriba": return "v-arriba"
+    lleno = s["plantilla"] in ("ciclo", "programa", "datos", "numero") or (
+        s["plantilla"] in ("evento", "retrato") and _cifra(s))
+    return "v-lleno" if lleno else ""
+
+
 def vertical_de(f):
     wh = medidas(f["src"]) or (3, 4)
     return wh[0] < wh[1]
@@ -834,7 +846,7 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
             elif fs and fs.get("forma") == "sangre" and estilo == "cartel":
                 # en cartel la foto de fondo va en un solo color, como las demás
                 fondo = (_foto({"tratamiento": "bn", **fs})
-                         + f'<div class="velo {"v-arriba" if fs.get("texto") == "arriba" else ""}"></div>')
+                         + f'<div class="velo {_velo_c(s)}"></div>')
                 extra += ["con-sangre", "c-sangre"]
             elif fs and fs.get("forma") == "sangre":
                 fondo = zf + f'<div class="velo {s.get("velo","")}"></div>'

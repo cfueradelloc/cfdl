@@ -1,0 +1,133 @@
+{
+  "id": "ej-16-sangre-tipos",
+  "formato": "feed",
+  "slides": [
+    {
+      "plantilla": "evento",
+      "ciclo": "la-magistral",
+      "titular": [
+        "Ana Álvarez",
+        "Guillén"
+      ],
+      "subtitular": "Herbarios transcorpóreos y anhelo de metamorfosis en la ficción de Mercè Rodoreda",
+      "fecha": {
+        "dia_semana": "viernes",
+        "texto": "27 de noviembre",
+        "anio": "2026"
+      },
+      "hora": {
+        "texto": "19:30"
+      },
+      "tipo": "Conferencia",
+      "lugar": "perecquiana",
+      "foto": {
+        "src": "docs/gallery/envozalta-sala.jpg",
+        "forma": "sangre"
+      },
+      "alt": "La sala de La Perecquiana vacía, con el sofá verde y las sillas amarillas; encima, el anuncio de la conferencia."
+    },
+    {
+      "plantilla": "portada",
+      "ciclo": "la-magistral",
+      "titular": "Juan Navarro",
+      "subtitular": "La crónica del fuego",
+      "fecha": {
+        "texto": "15 de mayo",
+        "anio": "2026"
+      },
+      "foto": {
+        "src": "docs/gallery/magistral-juan-1.jpg",
+        "forma": "sangre"
+      },
+      "alt": "Juan Navarro ante las estanterías de la librería, con el manifiesto del colectivo en la mano."
+    },
+    {
+      "plantilla": "ciclo",
+      "ciclo": "en-voz-alta",
+      "agenda": [
+        {
+          "dia": "miércoles",
+          "fecha": "8 oct",
+          "nombre": "Ana Griott"
+        },
+        {
+          "dia": "jueves",
+          "fecha": "13 nov",
+          "nombre": "Pablo Martín Sánchez"
+        },
+        {
+          "dia": "viernes",
+          "fecha": "12 dic",
+          "nombre": "Ángela Mallén"
+        }
+      ],
+      "hora": {
+        "prefijo": "a partir de las",
+        "texto": "19:30"
+      },
+      "tipo": "Ciclo de lecturas",
+      "lugar": "perecquiana",
+      "foto": {
+        "src": "docs/assets/images/portada-3.jpg",
+        "forma": "sangre",
+        "encuadre": "30% 50%"
+      },
+      "alt": "Unas manos sostienen el manifiesto plegado; encima, las tres fechas del ciclo En voz alta."
+    },
+    {
+      "plantilla": "programa",
+      "antetitulo": "Welcome Summer Festival",
+      "titular": "Una tarde larga",
+      "programa": [
+        {
+          "hora": "19:30",
+          "titulo": "Gonzalo Sánchez-Terán",
+          "detalle": "Lectura y charla — poesía, literatura y África."
+        },
+        {
+          "hora": "21:30",
+          "titulo": "María Sotelo · JAM3S",
+          "detalle": "Recital poético y musical en The Bowie Bar."
+        }
+      ],
+      "tipo": "Festival",
+      "lugar": "perecquiana",
+      "foto": {
+        "src": "docs/assets/images/portada-2.jpg",
+        "forma": "sangre",
+        "encuadre": "60% 50%"
+      },
+      "alt": "El manifiesto desplegado sobre una mesa, a contraluz; encima, el programa de la tarde."
+    },
+    {
+      "plantilla": "numero",
+      "numero": {
+        "valor": "14,4",
+        "unidad": "km"
+      },
+      "subtitular": "entre dos orillas",
+      "bio": "Lo que separa Europa de África por su punto más estrecho. El club lee esa distancia.",
+      "foto": {
+        "src": "docs/gallery/manifiesto-2.jpg",
+        "forma": "sangre"
+      },
+      "alt": "Dos manos despliegan el manifiesto en acordeón; encima, la cifra 14,4 km."
+    },
+    {
+      "plantilla": "recordatorio",
+      "antetitulo": "C.F.D.L.",
+      "titular": "cfdl.site",
+      "subtitular": "Manifiesto, eventos y galería",
+      "foto": {
+        "src": "docs/assets/images/portada.jpg",
+        "forma": "sangre",
+        "encuadre": "40% 50%"
+      },
+      "alt": "Una mano sostiene el manifiesto plegado; encima, la dirección cfdl.site."
+    }
+  ],
+  "caption": {
+    "texto": "Ejemplo — otras clases de lámina con la foto como fondo.",
+    "etiquetas": []
+  }
+}
