@@ -929,7 +929,9 @@ def lint(brief, d, caption):
     pid, w = brief["id"], []
     for i, s in enumerate(brief["slides"], 1):
         tag, p = f"{pid}-{i:02d}", s.get("plantilla")
-        n = sum(1 for k in CONTENIDO if s.get(k))
+        # una foto de fondo no es un bloque más: no ocupa sitio en la lámina
+        fondo = (s.get("foto") or {}).get("forma") == "sangre"
+        n = sum(1 for k in CONTENIDO if s.get(k) and not (k == "foto" and fondo))
         if n > TOPES.get(p, 99):
             w.append(f"{tag}: {n} bloques, el tope de «{p}» es {TOPES[p]} — "
                      f"reparte en más láminas del carrusel")

@@ -22,7 +22,11 @@
       },
       "lugar": "perecquiana",
       "aforo": "Entrada libre hasta completar aforo",
-      "alt": "Cartel tipográfico en negro sobre blanco: Ana Álvarez Guillén, viernes 27 de noviembre de 2026, 19:30, Librería La Perecquiana."
+      "alt": "Cartel tipográfico en negro sobre blanco: Ana Álvarez Guillén, viernes 27 de noviembre de 2026, 19:30, Librería La Perecquiana. Al fondo, la sala de La Perecquiana vacía, con el sofá y las sillas.",
+      "foto": {
+        "src": "docs/gallery/envozalta-sala.jpg",
+        "forma": "sangre"
+      }
     }
   ],
   "caption": {
