@@ -582,8 +582,6 @@ def _foto_c(f, alto=640, ancho=468):
 def receta_cartel(s, d, n, total):
     lugares, ciclos, tag = d["lugares"], d["ciclos"], d["tag"]
     p = s["plantilla"]
-    if p not in ("evento", "recordatorio", "portada", "cita", "pieza", "datos", "ciclo"):
-        return receta(s, d, n, total)
     c = resolver(s["ciclo"], ciclos) if s.get("ciclo") else {}
     f, h = s.get("fecha") or {}, s.get("hora") or {}
     tit, ante = s.get("titular"), s.get("antetitulo", "")
@@ -595,7 +593,7 @@ def receta_cartel(s, d, n, total):
         tit, ante = ante, ""              # sin titular, la etiqueta crece
     cif = _cifra(s)
     promovido = False
-    if not tit and p in ("evento", "recordatorio", "pieza") and s.get("subtitular"):
+    if not tit and p in ("evento", "recordatorio", "retrato", "pieza", "numero") and s.get("subtitular"):
         tit, promovido = s["subtitular"], True      # sin titular, sube el subtítulo
     if der is None:
         hora = " ".join(x for x in (h.get("prefijo"), h.get("texto")) if x)
@@ -614,18 +612,27 @@ def receta_cartel(s, d, n, total):
     med = foto = ""
     abajo = lambda x: f'<div class="c-bajo"><div class="c-lado">{x}</div></div>' if x else ""
 
-    if p in ("evento", "recordatorio"):
+    if p in ("evento", "recordatorio", "retrato"):
         cab = cifra + '<div class="c-filete"></div>' if cif else b_fecha(s)
         inf = meta + b_aforo(s) + b_logos(s, "logos-pie") + pie
         h_inf = 100 + 46 * bool(meta) + 46 * bool(s.get("aforo"))
         if s.get("foto"):
-            # con foto la cifra cede sitio: la foto va abajo, entera
+            # con foto la cifra cede sitio; la foto va abajo, entera
             ls = _lineas_c(tit or "", 14)
-            med = cab.replace("c-cifra", "c-cifra menor") + _titular_c(ls, 150, 270) + sub
-            resto = (_UTIL - h_inf - (350 if cif else 90) - _alto_tit(ls, 150, 270)
-                     - (130 if sub else 0))
-            foto = ('<div class="c-bajo">'
-                    + _foto_c(s["foto"], max(260, min(520, resto)), 936) + '</div>')
+            cab = cab.replace("c-cifra", "c-cifra menor")
+            alto = _UTIL - h_inf - (350 if cif else 90)
+            if vertical_de(s["foto"]):
+                # vertical: la foto a la derecha, el nombre apoyado a su lado
+                med = cab
+                foto = ('<div class="c-bajo mv"><div class="c-lado">'
+                        + _titular_c(ls, 150, 320) + sub + bio + '</div>'
+                        + _foto_c(s["foto"], min(640, alto), 440) + '</div>')
+            else:
+                med = cab + _titular_c(ls, 150, 270) + sub
+                resto = alto - _alto_tit(ls, 150, 270) - (130 if sub else 0)
+                foto = ('<div class="c-bajo c-izq">'
+                        + _foto_c(s["foto"], max(260, min(520, resto)), 936 if not bio else 560)
+                        + (f'<div class="c-lado">{bio}</div>' if bio else "") + '</div>')
         elif cif:
             med = cab + _titular_c(_lineas_c(tit or "", 14), 190, 360) + sub + bio
         else:
@@ -674,6 +681,37 @@ def receta_cartel(s, d, n, total):
         med = _titular_c(_lineas_c(tit or "", 16), 200, 420)
         foto = abajo(b_datos(s))
         inf = b_aforo(s) + b_logos(s, "logos-pie") + pie
+
+    elif p == "programa":
+        med = _titular_c(_lineas_c(tit or "", 16), 200, 420) + sub
+        foto = abajo(b_programa(s))
+        inf = meta + b_aforo(s) + b_logos(s, "logos-pie") + pie
+
+    # Número: la cifra hace de fecha —enorme, en el color de acento— y lo que
+    # la explica va debajo del filete.
+    elif p == "numero":
+        nm = s.get("numero") or ""
+        v, u = (nm.get("valor", ""), nm.get("unidad", "")) if isinstance(nm, dict) else (nm, "")
+        u = f'<span class="u">{esc(u)}</span>' if u else ""
+        med = (f'<div class="c-cifra num">{esc(v)}{u}</div><div class="c-filete"></div>'
+               + _titular_c(_lineas_c(tit or "", 14), 190, 360) + sub)
+        foto = abajo(bio)
+        inf = meta + b_logos(s, "logos-pie") + pie
+
+    # Resumen: hasta tres fotos en fila, enteras y a la misma altura. El alto
+    # sale del ancho: cada foto conserva su proporción, ninguna se recorta.
+    elif p == "resumen":
+        ls = _lineas_c(tit or "", 14)
+        med = _titular_c(ls, 220, 400) + (bio.replace("c-bio", "c-sub") if bio else sub)
+        inf = meta + b_logos(s, "logos-pie") + pie
+        fs = (s.get("fotos") or [])[:3]
+        if fs:
+            rs = [(lambda wh: wh[0] / wh[1])(medidas(f["src"]) or (3, 2)) for f in fs]
+            resto = (_UTIL - 100 - 46 * bool(meta) - _alto_tit(ls, 220, 400)
+                     - (150 if (bio or sub) else 0))
+            h = min((936 - 12 * (len(fs) - 1)) / sum(rs), resto)
+            foto = ('<div class="c-bajo c-fila">'
+                    + "".join(_foto_c(f, h, 936) for f in fs) + '</div>')
 
     else:  # ciclo
         med = _titular_c(_lineas_c(tit or ""), 220, 420) + sub + b_agenda(s) + b_hora(s)

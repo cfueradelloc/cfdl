@@ -125,8 +125,8 @@ Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
   Todo el texto comparte el mismo margen izquierdo.
 - **El cartel** es el estilo por defecto (`"estilo": "cartel"` en `defaults.json`;
   `"estilo": "hoja"` en una publicación o lámina vuelve a la hoja enmarcada). Cubre
-  `evento`, `recordatorio`, `portada`, `cita`, `pieza`, `datos` y `ciclo`; las demás
-  plantillas (`resumen`, `programa`, `retrato`, `numero`) siguen en hoja. En el cartel el nombre ocupa media lámina, la fecha se escribe en cifras
+  todas las plantillas: `resumen` pone hasta tres fotos en fila, enteras y a la misma
+  altura; `numero` escribe la cifra como si fuera la fecha. En el cartel el nombre ocupa media lámina, la fecha se escribe en cifras
   («27.11») en el color de acento, lo secundario se apoya en el pie y el vacío no se
   reparte. Las fotos salen en un solo color, crema y negro (`"tratamiento": "color"` las
   deja como son); `"zoom"` y `"encuadre"` las acercan dentro de su marco — sólo para
