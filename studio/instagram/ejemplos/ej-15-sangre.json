@@ -1,0 +1,51 @@
+{
+  "id": "ej-15-sangre",
+  "formato": "feed",
+  "ciclo": "la-magistral",
+  "slides": [
+    {
+      "plantilla": "portada",
+      "titular": "María Tinaut",
+      "subtitular": "Representación y visibilidad butch en artes visuales",
+      "fecha": {
+        "texto": "14 de octubre",
+        "anio": "2026"
+      },
+      "foto": {
+        "src": "docs/gallery/magistral-tinaut-1.jpg",
+        "forma": "sangre"
+      },
+      "alt": "María Tinaut ante las estanterías de La Perecquiana, con el manifiesto del colectivo desplegado entre las manos."
+    },
+    {
+      "plantilla": "portada",
+      "antetitulo": "A la escucha",
+      "tipo": "Conferencia",
+      "lugar": "perecquiana",
+      "foto": {
+        "src": "docs/gallery/magistral-tinaut-6.jpg",
+        "forma": "sangre",
+        "encuadre": "50% 100%"
+      },
+      "alt": "María Tinaut y otra asistente, sentadas ante las estanterías de la librería, escuchan y sonríen."
+    },
+    {
+      "plantilla": "cita",
+      "ciclo": "",
+      "antetitulo": "Manifiesto",
+      "cabecera": "2023",
+      "cita": {
+        "texto": "Crear donde no alcance ninguna raíz"
+      },
+      "foto": {
+        "src": "docs/assets/images/portada.jpg",
+        "forma": "sangre"
+      },
+      "alt": "Una mano sostiene el manifiesto del colectivo, plegado en acordeón."
+    }
+  ],
+  "caption": {
+    "texto": "Ejemplo — la foto como fondo de la lámina.",
+    "etiquetas": []
+  }
+}

@@ -44,6 +44,10 @@ type-only slide always beats a bad crop. Photos are always framed whole, in natu
 colour, inside the margins — never full-bleed, never with text on top, never cropped.
 A `portada` is the cover: ruled header (cycle left, date right), the photo, then the name
 very large; with a portrait photo the `subtitular`/`bio` sit beside it.
+A photo can also be the whole background: `"foto": {"forma": "sangre"}` (monochrome,
+under a veil, text at the bottom or `"texto": "arriba"`). It is cropped to 4:5, so check
+the render: no one cut by the edge, no face under the type.
+
 There is a second, bolder style, `"estilo": "cartel"` (what `--oscuro` renders): giant
 name, the date as giant numerals, monochrome cream-and-black photos, secondary text
 resting on the footer. Photo `zoom`/`encuadre` may only lose background, never cut a

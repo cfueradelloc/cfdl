@@ -582,6 +582,13 @@ def _foto_c(f, alto=640, ancho=468):
 def receta_cartel(s, d, n, total):
     lugares, ciclos, tag = d["lugares"], d["ciclos"], d["tag"]
     p = s["plantilla"]
+    # Foto a sangre: la imagen es el fondo (lo monta emit) y aquí la lámina se
+    # compone como si no tuviera foto, con el texto apoyado abajo —o arriba,
+    # con `"texto": "arriba"`—, donde no pise una cara.
+    sangre = (s.get("foto") or {}).get("forma") == "sangre"
+    if sangre:
+        arriba = s["foto"].get("texto") == "arriba"
+        s = {k: v for k, v in s.items() if k != "foto"}
     c = resolver(s["ciclo"], ciclos) if s.get("ciclo") else {}
     f, h = s.get("fecha") or {}, s.get("hora") or {}
     tit, ante = s.get("titular"), s.get("antetitulo", "")
@@ -599,6 +606,9 @@ def receta_cartel(s, d, n, total):
         hora = " ".join(x for x in (h.get("prefijo"), h.get("texto")) if x)
         cuando = " — ".join(x for x in (f.get("dia_semana"), hora, f.get("anio")) if x)
         der = ante if (izq and ante) else cuando
+        # a sangre no hay cifra grande: la fecha entera sube a la cabecera
+        if sangre and p == "portada" and cif and not (izq and ante):
+            der = cif + (f".{f['anio']}" if f.get("anio") else "")
     if not izq: izq = ante
     if not izq: izq, der = der, ""
     sup = (f'<div class="c-cab"><span>{esc(izq)}</span>'
@@ -660,7 +670,8 @@ def receta_cartel(s, d, n, total):
             foto = (f'<div class="c-bajo {"mv" if vertical else "mh"}">'
                     + (f'<div class="c-lado">{lado}</div>' if lado else "") + ph + '</div>')
         else:
-            med = b_marca_grande(s) + _titular_c(ls, 262, 620) + sub + bio
+            med = (b_marca_grande(s) + _titular_c(ls, 168 if sangre else 262, 620)
+                   + sub + bio)
 
     elif p == "cita":
         q = s.get("cita") or {}
@@ -716,6 +727,8 @@ def receta_cartel(s, d, n, total):
     else:  # ciclo
         med = _titular_c(_lineas_c(tit or ""), 220, 420) + sub + b_agenda(s) + b_hora(s)
         inf = meta + b_aforo(s) + b_logos(s, "logos-pie") + pie
+    if sangre and not arriba:
+        med, foto = "", f'<div class="c-sobre">{med}{foto}</div>'
     return sup, med, foto, inf
 
 
@@ -815,8 +828,14 @@ def emit(brief, d, forzar_tema=None, forzar_fmt=None, debug=False):
             # fondo con un velo, y las zonas se le montan encima.
             fondo, extra = "", []
             fs = s.get("foto")
-            if s["plantilla"] == "portada":
+            if s["plantilla"] == "portada" and not (
+                    estilo == "cartel" and fs and fs.get("forma") == "sangre"):
                 pass
+            elif fs and fs.get("forma") == "sangre" and estilo == "cartel":
+                # en cartel la foto de fondo va en un solo color, como las demás
+                fondo = (_foto({"tratamiento": "bn", **fs})
+                         + f'<div class="velo {"v-arriba" if fs.get("texto") == "arriba" else ""}"></div>')
+                extra += ["con-sangre", "c-sangre"]
             elif fs and fs.get("forma") == "sangre":
                 fondo = zf + f'<div class="velo {s.get("velo","")}"></div>'
                 zf = ""

@@ -588,3 +588,29 @@ html, body { width:var(--W); height:var(--H); background:#101010; }
 .c-bajo.c-izq { justify-content:flex-start; }
 .c-bajo.c-izq .c-bio { font-size:30px; line-height:1.25; }
 .c-bajo.mv .c-tit + .c-sub, .c-bajo.mv .c-sub + .c-bio { margin-top:24px; }
+
+/* ── cartel a sangre: la foto es el fondo ─────────────────────────────────
+   En un solo color y bajo un velo que sólo oscurece donde va la letra: abajo
+   por defecto, arriba con "texto": "arriba". La cara queda siempre limpia. */
+.stage.c-sangre .zona-foto { position:relative; z-index:2; }
+.stage.c-sangre .foto.f-sangre { background:var(--cera); }
+.stage.c-sangre .foto.f-sangre.t-bn img {
+  filter:grayscale(1) contrast(var(--foto-contraste, 1.12)) brightness(var(--foto-brillo, 1));
+  mix-blend-mode:multiply; }
+.stage.c-sangre .velo { background:linear-gradient(to bottom,
+    color-mix(in srgb, var(--tinta) 92%, transparent) 0%,
+    color-mix(in srgb, var(--tinta) 70%, transparent) 8%,
+    color-mix(in srgb, var(--tinta) 8%, transparent) 20%,
+    color-mix(in srgb, var(--tinta) 8%, transparent) 40%,
+    color-mix(in srgb, var(--tinta) 80%, transparent) 68%,
+    color-mix(in srgb, var(--tinta) 94%, transparent) 100%); }
+.stage.c-sangre .velo.v-arriba { background:linear-gradient(to bottom,
+    color-mix(in srgb, var(--tinta) 92%, transparent) 0%,
+    color-mix(in srgb, var(--tinta) 78%, transparent) 34%,
+    color-mix(in srgb, var(--tinta) 6%, transparent) 56%,
+    color-mix(in srgb, var(--tinta) 6%, transparent) 80%,
+    color-mix(in srgb, var(--tinta) 82%, transparent) 100%); }
+.c-sobre { width:100%; }
+.c-sobre > .c-bajo { margin-top:26px; }
+.c-cifra.media { font-size:150px; margin:0 0 18px -6px; padding:0; }
+.stage.c-sangre .c-cab .der { color:var(--text); }

@@ -132,6 +132,11 @@ Las publicaciones se ven como el sitio (`docs/assets/css/base.css`):
   deja como son); `"zoom"` y `"encuadre"` las acercan dentro de su marco — sólo para
   perder fondo, nunca para cortar a nadie. En una cita, `"acento": "…"` pinta esas
   palabras. Vale sobre los tres suelos.
+- **La foto como fondo.** `"foto": {"src": "…", "forma": "sangre"}` en cualquier lámina
+  pone la foto a toda página, en un solo color y bajo un velo; el texto se apoya abajo
+  (`"texto": "arriba"` lo sube) y la fecha pasa a la cabecera. La foto se recorta al
+  4:5 de la lámina: mira el render y mueve `"encuadre"` hasta que nadie quede cortado
+  ni tapado por la letra. Ejemplo: `ejemplos/ej-15-sangre.json`.
 - **Versión oscura.** `python3 build_posts.py --oscuro` saca además cada publicación en
   negro y en cartel, en `out/<id>-oscuro/`; `out/oscuro.html` las reúne.
 - **Fotos enmarcadas, enteras, en color natural.** Nunca se escribe encima de una foto ni
